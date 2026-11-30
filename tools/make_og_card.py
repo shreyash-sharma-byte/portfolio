@@ -1,29 +1,24 @@
 #!/usr/bin/env python3
 """Render the social card — the image every shared link shows.
 
-This is the single most-seen asset on the site: it is what appears in a LinkedIn
-post, a WhatsApp message, a Slack unfurl. It is also the easiest thing on the site
-to forget, because nothing links to it, no checker reads it, and it is a binary.
+The card is the most-seen asset on the site: it is what appears in a LinkedIn
+post, a WhatsApp message, a Slack unfurl. It is also the easiest thing to forget,
+because nothing links to it, no checker reads it, and it is a binary.
 
-It had already drifted. The shipped card claimed "800+ automated tests written"
-months after that figure was corrected to 521, said "systems built & deployed" when
-only five of six are hosted, and carried an earlier positioning line. None of that
-is visible from the site, and all of it is visible to everyone the link reaches.
-
-So the card is generated from the same facts as the pages, and regenerating it is
-one command:
+So the card is generated from the same facts and the same type as the site, and
+regenerating it is one command:
 
     python3 tools/make_og_card.py
 
-Chrome does the rendering, so no image library is needed and the card uses the same
-system font stacks as the site. Re-run it whenever a headline figure changes.
+Chrome renders it at exactly 1200 x 630, using the site's own self-hosted Inter
+and JetBrains Mono files. It follows The Register: dark ground, ember signal,
+hairlines, no cards, no monogram.
 
 Standard library only.
 """
 
 from __future__ import annotations
 
-import re
 import shutil
 import subprocess
 import sys
@@ -32,86 +27,127 @@ from pathlib import Path
 
 W, H = 1200, 630
 
-# Keep these in step with the proof strip on site/index.html. They are the only
-# figures the card states, and each one is verifiable on a project page.
-EYEBROW = "Full-stack engineer \u00b7 Pune, India"
-NAME = "Shreyash Sharma"
+EYEBROW = "Forward Deployed Engineer / applied AI"
+PLACE = "Pune, India \u00b7 IST (UTC+5:30)"
 LEDE = (
-    "Three years in insurance and banking. Six systems built end to end in Java, Spring "
-    "Boot and Angular \u2014 every figure on the site traces to a file, a commit or a run."
+    "I build backend systems for financial services: services and API contracts, "
+    "relational schemas that hold under load, and the CI that gates a release."
 )
-STATS = (
-    ("3 yrs", "insurance &amp; banking"),
-    ("20+", "projects delivered"),
-    ("70,000", "policies a day"),
-    ("5", "live demos to try"),
+METRICS = (
+    ("03", "years in production"),
+    ("06", "personal systems"),
+    ("05", "running live"),
+    ("all", "source public"),
 )
-FOOT_LEFT = "github.com/shreyash-sharma-byte"
-# The right-hand slot used to read "Every page states what is unfinished" — the
-# same defect-forward framing removed from the site. A shared card should carry a
-# way to make contact instead.
-FOOT_RIGHT = "shreyashms2501@gmail.com"
+FOOT = "shreyash-sharma-byte.github.io/portfolio"
 
-SANS = 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
-MONO = 'ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace'
+# Phrases the card must never carry: retired figures, over-claims, the employer
+# KPIs that came off the site, and the "a mistake is expensive" pitch.
+BANNED = (
+    "800+", "deployed projects", "built &amp; deployed", "mistake is expensive",
+    "70,000", "policies a day",
+)
 
-CARD = f"""<!doctype html>
-<meta charset="utf-8">
+
+def font_css(fonts: Path) -> str:
+    def face(family: str, file: str, weight: str) -> str:
+        return (
+            "@font-face{font-family:'%s';src:url('%s') format('woff2');"
+            "font-weight:%s;font-style:normal;font-display:block}"
+            % (family, (fonts / file).as_uri(), weight)
+        )
+
+    return "\n".join((
+        face("Inter", "inter-400-700-normal.woff2", "400 700"),
+        face("JetBrains Mono", "jetbrains-mono-400-normal.woff2", "400"),
+        face("JetBrains Mono", "jetbrains-mono-500-normal.woff2", "500"),
+    ))
+
+
+CARD = """<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
 <style>
-  html, body {{ margin: 0; padding: 0; width: {W}px; height: {H}px; }}
-  body {{
-    box-sizing: border-box; padding: 58px 72px 46px;
-    background: #ffffff; color: #14161a;
-    font-family: {SANS};
-    display: flex; flex-direction: column;
-    border-top: 6px solid #0b5c62;
-  }}
-  .eyebrow {{
-    font-family: {MONO}; font-size: 15px; letter-spacing: 0.14em;
-    text-transform: uppercase; color: #6a7280;
-  }}
-  h1 {{ font-size: 74px; font-weight: 700; letter-spacing: -0.025em; margin: 8px 0 0; }}
-  .lede {{
-    font-size: 26px; line-height: 1.42; color: #3c424c;
-    margin: 20px 0 0; max-width: 1000px;
-  }}
-  .stats {{
-    display: flex; margin-top: auto;
-    border-top: 1px solid #e5e6e9; border-bottom: 1px solid #e5e6e9;
-    padding: 24px 0;
-  }}
-  .stat {{ flex: 1; }}
-  .stat b {{
-    display: block; font-family: {MONO}; font-size: 38px; font-weight: 600;
-    letter-spacing: -0.01em;
-  }}
-  .stat span {{ display: block; font-size: 16px; color: #6a7280; margin-top: 5px; }}
-  .foot {{
-    display: flex; justify-content: space-between; margin-top: 22px;
-    font-family: {MONO}; font-size: 16px; color: #6a7280;
-  }}
-</style>
-<div class="eyebrow">{EYEBROW}</div>
-<h1>{NAME}</h1>
-<p class="lede">{LEDE}</p>
-<div class="stats">
-{"".join(f'  <div class="stat"><b>{n}</b><span>{label}</span></div>' + chr(10) for n, label in STATS)}</div>
-<div class="foot"><span>{FOOT_LEFT}</span><span>{FOOT_RIGHT}</span></div>
+{FONT_CSS}
+html, body {{ margin: 0; padding: 0; width: {W}px; height: {H}px; }}
+body {{
+  box-sizing: border-box; padding: 38px 56px 30px;
+  background: #0b0e0d; color: #ecebe2; overflow: hidden;
+  font-family: "Inter", system-ui, sans-serif;
+  border-top: 4px solid #ff7a4d;
+  display: flex; flex-direction: column; justify-content: space-between;
+}}
+.top {{ display: flex; align-items: baseline; justify-content: space-between; gap: 24px; }}
+.brand {{ font-size: 16px; font-weight: 600; letter-spacing: -.01em; }}
+.brand small {{
+  margin-left: 12px; font-family: "JetBrains Mono", monospace;
+  font-size: 11px; font-weight: 400; letter-spacing: .02em; color: #98a298;
+}}
+.place {{
+  font-family: "JetBrains Mono", monospace; font-size: 11px;
+  letter-spacing: .02em; color: #98a298;
+}}
+.mid {{ max-width: 1010px; }}
+.eyebrow {{
+  display: inline-flex; align-items: center; gap: 9px;
+  font-family: "JetBrains Mono", monospace; font-size: 12px;
+  font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: #98a298;
+}}
+.eyebrow::before {{ content: ""; width: 6px; height: 6px; background: #ff7a4d; }}
+.name {{
+  margin: 20px 0 0; font-size: 56px; font-weight: 600;
+  letter-spacing: -.045em; line-height: 1.02; color: #ecebe2;
+}}
+.lede {{
+  margin: 18px 0 0; font-size: 20px; line-height: 1.6;
+  color: #c5cbc2; max-width: 900px;
+}}
+.foot {{ border-top: 1px solid #3a443d; padding-top: 16px; }}
+.metrics {{ display: flex; gap: 0; }}
+.metric {{ flex: 1; border-right: 1px solid #242b27; padding-right: 18px; }}
+.metric + .metric {{ padding-left: 18px; }}
+.metric:last-child {{ border-right: 0; }}
+.metric b {{
+  display: block; font-family: "JetBrains Mono", monospace;
+  font-size: 26px; font-weight: 500; letter-spacing: -.03em; color: #ecebe2;
+}}
+.metric span {{
+  display: block; margin-top: 4px; font-family: "JetBrains Mono", monospace;
+  font-size: 11px; letter-spacing: .04em; color: #98a298;
+}}
+.url {{
+  display: flex; justify-content: space-between; gap: 24px;
+  margin-top: 14px; font-family: "JetBrains Mono", monospace;
+  font-size: 11px; letter-spacing: .02em; color: #98a298;
+}}
+.url a {{ color: #ff7a4d; text-decoration: none; }}
+</style></head>
+<body>
+  <div class="top">
+    <div class="brand">Shreyash Sharma<small>Systems engineer</small></div>
+    <div class="place">{PLACE}</div>
+  </div>
+  <div class="mid">
+    <div class="eyebrow">{EYEBROW}</div>
+    <div class="name">Shreyash Sharma</div>
+    <p class="lede">{LEDE}</p>
+  </div>
+  <div class="foot">
+    <div class="metrics">{METRICS_HTML}</div>
+    <div class="url"><span>Open to full-time roles</span><span>{FOOT}</span></div>
+  </div>
+</body></html>
 """
-
-# Phrases this card must never carry again: retired figures, over-claims, and the
-# "a mistake is expensive" pitch that read as marketing rather than as a person.
-BANNED = ("800+", "deployed projects", "built &amp; deployed", "mistake is expensive")
 
 
 def main() -> int:
     site = Path(sys.argv[1] if len(sys.argv) > 1 else "site").resolve()
     out = site / "assets" / "og-card.png"
+    fonts = site / "assets" / "fonts"
     if not out.parent.is_dir():
         sys.exit(f"No such directory: {out.parent}")
+    if not fonts.is_dir():
+        sys.exit(f"No font directory: {fonts}")
 
-    # The card must not repeat a claim the site has retired. This is the failure
-    # that prompted the generator, so it is checked rather than trusted.
     for phrase in BANNED:
         if phrase in CARD:
             sys.exit(f"Refusing to render: the card still says {phrase!r}")
@@ -124,19 +160,25 @@ def main() -> int:
     if not chrome:
         sys.exit("No Chrome/Chromium found; cannot render the card.")
 
+    metrics_html = "".join(
+        f'<div class="metric"><b>{n}</b><span>{label}</span></div>'
+        for n, label in METRICS
+    )
+    html = CARD.format(FONT_CSS=font_css(fonts), W=W, H=H, EYEBROW=EYEBROW,
+                       PLACE=PLACE, LEDE=LEDE, FOOT=FOOT, METRICS_HTML=metrics_html)
+
     with tempfile.TemporaryDirectory() as tmp:
-        html = Path(tmp) / "card.html"
-        html.write_text(CARD, encoding="utf-8")
+        page = Path(tmp) / "card.html"
+        page.write_text(html, encoding="utf-8")
         subprocess.run(
             [chrome, "--headless=new", "--disable-gpu", "--no-sandbox",
              "--hide-scrollbars", f"--window-size={W},{H}",
-             f"--screenshot={out}", "--virtual-time-budget=6000", html.as_uri()],
+             f"--screenshot={out}", "--virtual-time-budget=6000", page.as_uri()],
             capture_output=True, check=True,
         )
 
     size = out.stat().st_size
     print(f"wrote {out} ({W}x{H}, {size // 1024} KB)")
-    print("  " + " | ".join(f"{n} {re.sub('&amp;', '&', l)}" for n, l in STATS))
     return 0
 
 

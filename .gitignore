@@ -1,6 +1,10 @@
 # Private infrastructure runbook — deliberately not published.
 HOSTING.md
 
+# Resume — names the employer, so it stays out of this public repo.
+# Pages only publishes site/, but the repository itself is public.
+resume/
+
 # Python bytecode
 __pycache__/
 *.pyc

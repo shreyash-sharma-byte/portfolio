@@ -26,7 +26,7 @@ The script is idempotent: re-running with a new base rewrites the old one, and
 Usage:
     python3 tools/set_site_url.py https://example.com [site-dir]
     python3 tools/set_site_url.py --clear [site-dir]
-    python3 tools/set_site_url.py --check [site-dir]
+    python3 tools/set_site_url.py <base> --check [site-dir]
 
 Standard library only.
 """

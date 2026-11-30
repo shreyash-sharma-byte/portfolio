@@ -21,6 +21,7 @@ import re
 import sys
 import unicodedata
 from pathlib import Path
+from urllib.parse import urlparse
 
 # Characters that count as emoji or UI glyphs. Typographic characters the site
 # legitimately uses — the middle dot, en/em dashes, the arrow — are deliberately
@@ -34,8 +35,11 @@ EMOJI_RANGES = (
     (0x2190, 0x21FF),     # arrows — only flagged inside a glyph context below
 )
 
-# The arrow is allowed as typography; the rest of the arrow block is not used.
-ALLOWED_GLYPHS = {"\u2190", "\u2192", "\u00b7", "\u2013", "\u2014", "\u00d7", "\u2264", "\u2265"}
+# Arrows are allowed as typography; the rest of the symbol blocks are not used.
+ALLOWED_GLYPHS = {
+    "\u2190", "\u2191", "\u2192", "\u2193", "\u2197",
+    "\u00b7", "\u2013", "\u2014", "\u00d7", "\u2264", "\u2265",
+}
 
 # Language the design standard bans outright, plus filler that should never ship.
 GLOBAL_PHRASES = (
@@ -80,7 +84,7 @@ REQUIRED_HEAD = (
     'rel="stylesheet"',
 )
 
-IMG_ATTRS = ("alt=", "width=", "height=", 'loading="lazy"')
+IMG_ATTRS = ("alt=", "width=", "height=")
 
 
 def strip_tags(src: str) -> str:
@@ -124,11 +128,8 @@ def check_page(path: Path, site: Path) -> tuple[list[str], list[str]]:
         if needle not in src:
             errors.append(f"footer missing: {needle}")
 
-    # JSON-LD is data, not script: it does not execute and loads nothing.
-    executable = [t for t in re.findall(r"<script\b[^>]*>", src, re.I)
-                  if "ld+json" not in t]
-    if executable:
-        warnings.append("page contains a <script> tag; the site is otherwise JavaScript-free")
+    # JSON-LD is data, not script; app.js is the progressive enhancement.
+    # Neither is flagged: JavaScript is part of the current design.
 
     # Emoji in visible text or in markup.
     for ch, name in find_emoji(src):
@@ -160,6 +161,10 @@ def check_page(path: Path, site: Path) -> tuple[list[str], list[str]]:
         for attr in IMG_ATTRS:
             if attr not in tag:
                 errors.append(f"<img> missing {attr.rstrip('=')}: {src_m.group(1)}")
+        if 'loading="lazy"' not in tag and not (
+            'loading="eager"' in tag and 'fetchpriority="high"' in tag
+        ):
+            errors.append(f"<img> is neither lazy nor a marked lead image: {src_m.group(1)}")
 
     # Internal links resolve.
     for m in re.finditer(r'href="([^"#][^"]*)"', src):
@@ -226,7 +231,11 @@ def check_page(path: Path, site: Path) -> tuple[list[str], list[str]]:
     # from a page body, so its absence would otherwise go unnoticed until a link
     # was shared. tools/make_og_card.py regenerates it.
     for m in re.finditer(r'<meta property="og:image" content="([^"]+)"', src):
-        rel = m.group(1).lstrip("/")
+        rel = m.group(1)
+        if rel.startswith(("http://", "https://")):
+            path = urlparse(rel).path
+            rel = "assets/" + path.split("/assets/", 1)[1] if "/assets/" in path else path.lstrip("/")
+        rel = rel.lstrip("/")
         if not (site / rel).exists():
             errors.append(f"og:image does not exist: {rel}")
 

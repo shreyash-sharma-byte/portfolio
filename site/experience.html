@@ -1,0 +1,517 @@
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="#0b0e0d" name="theme-color" />
+    <script data-theme-init="">
+      (function () {
+        var d = document.documentElement;
+        d.classList.add("js");
+        var t = null;
+        try {
+          t = localStorage.getItem("theme");
+        } catch (e) {}
+        if (t === "light" || t === "dark") d.dataset.theme = t;
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.setAttribute("content", t === "light" ? "#f1e9da" : "#0b0e0d");
+      })();
+    </script>
+    <title>Experience · Shreyash Sharma</title>
+    <meta
+      content="Three years of production software: backend services, API contracts, relational data layers, CI/CD pipelines and production support."
+      name="description"
+    />
+    <link href="assets/favicon.svg" rel="icon" type="image/svg+xml" />
+    <link
+      as="font"
+      crossorigin=""
+      href="assets/fonts/inter-400-700-normal.woff2"
+      rel="preload"
+      type="font/woff2"
+    />
+    <meta content="profile" property="og:type" />
+    <meta content="Experience · Shreyash Sharma" property="og:title" />
+    <meta
+      content="Three years of production software: services, data layers, partner APIs and the delivery pipeline. What changed, and by how much."
+      property="og:description"
+    />
+    <meta
+      content="https://shreyash-sharma-byte.github.io/portfolio/assets/og-card.png"
+      property="og:image"
+    />
+    <meta
+      content="https://shreyash-sharma-byte.github.io/portfolio/experience.html"
+      property="og:url"
+    />
+    <link
+      href="https://shreyash-sharma-byte.github.io/portfolio/experience.html"
+      rel="canonical"
+    />
+    <meta content="summary_large_image" name="twitter:card" />
+    <meta content="Experience · Shreyash Sharma" name="twitter:title" />
+    <meta
+      content="Three years of production software: services, data layers, partner APIs and the delivery pipeline. What changed, and by how much."
+      name="twitter:description"
+    />
+    <meta
+      content="https://shreyash-sharma-byte.github.io/portfolio/assets/og-card.png"
+      name="twitter:image"
+    />
+    <link href="assets/style.css" rel="stylesheet" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-head">
+      <div class="container head-in">
+        <a class="brand" href="index.html">
+          <span class="brand__text"
+            >Shreyash Sharma<small>Systems engineer</small></span
+          >
+        </a>
+        <nav aria-label="Primary" class="nav">
+          <a href="work.html">Projects</a>
+          <a aria-current="page" href="experience.html">Experience</a>
+          <a
+            href="https://github.com/shreyash-sharma-byte"
+            rel="noopener"
+            target="_blank"
+            >GitHub</a
+          >
+          <a class="nav-cta" href="mailto:shreyashms2501@gmail.com">Email</a>
+        </nav>
+        <div class="head-tools">
+          <button
+            aria-label="Switch to light mode"
+            class="theme-toggle"
+            data-theme-toggle=""
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="theme-toggle__icon theme-toggle__sun"
+              focusable="false"
+              viewbox="0 0 16 16"
+            >
+              <circle
+                cx="8"
+                cy="8"
+                fill="none"
+                r="3.1"
+                stroke="currentColor"
+                stroke-width="1.4"
+              ></circle>
+              <path
+                d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3.05 3.05l1.13 1.13M11.82 11.82l1.13 1.13M12.95 3.05l-1.13 1.13M4.18 11.82l-1.13 1.13"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-width="1.3"
+              ></path>
+            </svg>
+            <svg
+              aria-hidden="true"
+              class="theme-toggle__icon theme-toggle__moon"
+              focusable="false"
+              viewbox="0 0 16 16"
+            >
+              <path
+                d="M13.2 9.6A5.6 5.6 0 0 1 6.4 2.8a5.7 5.7 0 1 0 6.8 6.8Z"
+                fill="none"
+                stroke="currentColor"
+                stroke-linejoin="round"
+                stroke-width="1.4"
+              ></path>
+            </svg>
+            <span aria-hidden="true" class="theme-toggle__label"></span>
+          </button>
+          <details class="menu">
+            <summary>Menu</summary>
+            <nav aria-label="Primary menu" class="menu-panel">
+              <a href="work.html">Projects</a>
+              <a aria-current="page" href="experience.html">Experience</a>
+              <a
+                href="https://github.com/shreyash-sharma-byte"
+                rel="noopener"
+                target="_blank"
+                >GitHub</a
+              >
+              <a
+                href="https://www.linkedin.com/in/shreyash-sharma-908b741a9"
+                rel="noopener"
+                target="_blank"
+                >LinkedIn</a
+              >
+              <a href="mailto:shreyashms2501@gmail.com">Email</a>
+            </nav>
+          </details>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <div class="container">
+        <header class="page-head">
+          <p class="crumbs">
+            <a href="index.html">Home</a> <span aria-hidden="true">/</span>
+            <span>Experience</span>
+          </p>
+          <p class="eyebrow">Experience / 2023 — present</p>
+          <h1>Three years of production software</h1>
+          <p class="page-lede">
+            Senior engineering on the policy side of an insurance platform since
+            2023. Services and APIs over Oracle and PostgreSQL, deployed as
+            containers into a private AWS VPC, with the migrations, integrations
+            and releases around them.
+          </p>
+        </header>
+        <nav aria-label="On this page" class="doc-toc">
+          <a href="#role">The role</a>
+          <a href="#skills">Skills</a>
+          <a href="#impact">Impact</a>
+          <a href="#built">What I built</a>
+          <a href="#education">Education</a>
+        </nav>
+        <section class="case-section" id="role">
+          <h2>The role</h2>
+          <div class="role-line">
+            <strong>Senior Application Engineer (full-stack)</strong>
+            <span>Insurance company · Pune, India · 2023 — present</span>
+          </div>
+          <p>
+            I work across the platform: the product configuration system, the
+            policy core, the partner issuance APIs, and an internal LLM
+            grounding layer for product and policy questions. The work is schema
+            design, service logic, API contracts, query performance and
+            production diagnosis. I sit with business and compliance
+            stakeholders, decide the schema and the interface, build it, and
+            carry it through release and support. For partner teams I am the
+            engineering contact: the integration contract, their onboarding, and
+            the first live issuance.
+          </p>
+        </section>
+        <section class="case-section" id="skills">
+          <h2>Skills</h2>
+          <dl class="skills">
+            <div class="skill">
+              <dt>Languages</dt>
+              <dd>Java 17 and 21 · Python · TypeScript · SQL and PL/SQL</dd>
+            </div>
+            <div class="skill">
+              <dt>Backend</dt>
+              <dd>
+                Spring Boot · Spring Cloud · Django REST · FastAPI · Maven ·
+                JUnit · Node.js BFF
+              </dd>
+            </div>
+            <div class="skill">
+              <dt>Frontend</dt>
+              <dd>
+                Angular 17–22 · RxJS · Reactive Forms · TypeScript · Playwright
+              </dd>
+            </div>
+            <div class="skill">
+              <dt>Data</dt>
+              <dd>
+                PostgreSQL · Oracle 11g with PL/SQL · Redis · Flyway ·
+                partitioning · conditional writes · optimistic locking · index
+                and query tuning
+              </dd>
+            </div>
+            <div class="skill">
+              <dt>Integration</dt>
+              <dd>
+                REST · Kafka · transactional outbox · idempotent consumers ·
+                retry with backoff
+              </dd>
+            </div>
+            <div class="skill">
+              <dt>Identity</dt>
+              <dd>
+                Keycloak 26 · OIDC with PKCE · JWT RS256 · multi-realm SSO ·
+                role-based access · append-only audit enforced by a database
+                trigger
+              </dd>
+            </div>
+            <div class="skill">
+              <dt>CI/CD and cloud</dt>
+              <dd>
+                GitHub Actions · Docker and Compose · nginx · AWS (VPC, Route
+                53, S3, IAM) · Playwright in CI · hermetic end-to-end stack ·
+                release gates · self-hosted deployments
+              </dd>
+            </div>
+            <div class="skill">
+              <dt>Applied AI</dt>
+              <dd>
+                LLM grounding · citation-backed answers · RAG · FAISS ·
+                sentence-transformers · cross-encoder re-ranking · tool-calling
+                interfaces · confidence floors · evaluation harnesses ·
+                OpenAI-compatible APIs · streaming responses · agent-callable
+                tooling · rules-only fallback
+              </dd>
+            </div>
+            <div class="skill">
+              <dt>Delivery</dt>
+              <dd>
+                Requirements · API contracts · schema migrations · cutover
+                validation · production support
+              </dd>
+            </div>
+            <div class="skill">
+              <dt>Observability</dt>
+              <dd>
+                Zipkin tracing · Prometheus · Grafana · correlation ids ·
+                structured logs · audit trails · query profiling
+              </dd>
+            </div>
+          </dl>
+        </section>
+        <section class="case-section" id="impact">
+          <h2>Impact</h2>
+          <p class="hint">
+            Reported from my employment record. The six personal systems on this
+            site are the ones you can open and check yourself.
+          </p>
+          <dl class="impact">
+            <div class="impact-row">
+              <dt>Platform volume</dt>
+              <dd>about <b>70,000</b> policies issued or renewed a day</dd>
+            </div>
+            <div class="impact-row">
+              <dt>Change delivery</dt>
+              <dd>
+                projects, new functionality and major enhancements — driven by
+                business and compliance requirements
+              </dd>
+            </div>
+            <div class="impact-row">
+              <dt>Systems in scope</dt>
+              <dd>
+                <b>4</b> — product configuration, policy core, partner APIs, LLM
+                grounding
+              </dd>
+            </div>
+          </dl>
+        </section>
+        <section class="case-section" id="built">
+          <h2>What I built</h2>
+          <div class="built">
+            <article class="built-item">
+              <span class="built-item__n">01</span>
+              <div class="built-item__body">
+                <h3>Insurance product configuration platform.</h3>
+                <p>
+                  Business users configure policy products themselves in the
+                  interface. A metadata-driven web front end with dynamic
+                  reactive forms and conditional rendering, a maker-checker step
+                  before anything goes live, single sign-on, and lazy loading
+                  with caching. Behind it, a small rule language over product
+                  parameters — conditionals, nesting, arithmetic — with an
+                  engine that evaluates each rule to pass, fail or refer, so
+                  business rules change without a code release. Product setup
+                  went from two weeks to three days.
+                </p>
+              </div>
+              <p class="stack">
+                Angular · PostgreSQL · Keycloak · Docker · Redis
+              </p>
+            </article>
+            <article class="built-item">
+              <span class="built-item__n">02</span>
+              <div class="built-item__body">
+                <h3>Policy core and partner issuance APIs.</h3>
+                <p>
+                  Insurance products configured inside the core policy system,
+                  plus the APIs that let third-party distributors issue against
+                  them: premium calculation, policy confirmation, JWT with
+                  role-based access, audit logging, and idempotent handling so a
+                  partner's retry does not issue twice. The data layer is Oracle
+                  11g: PL/SQL packages, procedures, cursors and dynamic SQL for
+                  the backend processing behind those APIs. 15+ partner and
+                  aggregator APIs run on that path.
+                </p>
+              </div>
+              <p class="stack">
+                Java · Spring Boot · Oracle 11g · PL/SQL · REST · Keycloak ·
+                Redis
+              </p>
+            </article>
+            <article class="built-item">
+              <span class="built-item__n">03</span>
+              <div class="built-item__body">
+                <h3>Service architecture and cloud deployment.</h3>
+                <p>
+                  Split the platform into services behind a Node.js BFF, defined
+                  the service boundaries and the integration contracts between
+                  them, and deployed it into a private AWS VPC with no public
+                  ingress. DNS and routing on Route 53, storage on S3, access
+                  scoped with IAM, and releases through the CI pipeline.
+                </p>
+              </div>
+              <p class="stack">
+                AWS VPC · Route 53 · S3 · IAM · Node.js BFF · Docker
+              </p>
+            </article>
+            <article class="built-item">
+              <span class="built-item__n">04</span>
+              <div class="built-item__body">
+                <h3>Automated test and file-generation utility.</h3>
+                <p>
+                  A configurable harness that validates APIs and generates XLSX
+                  and XML integration payloads in bulk, replacing a process that
+                  had been done by hand. About 60% of that workflow is now
+                  automated.
+                </p>
+              </div>
+              <p class="stack">Python · REST · Oracle 11g · PL/SQL · JSON</p>
+            </article>
+            <article class="built-item">
+              <span class="built-item__n">05</span>
+              <div class="built-item__body">
+                <h3>
+                  Grounding layer over an LLM for product and policy questions.
+                </h3>
+                <p>
+                  Assembles the relevant covers and clause wording into the
+                  prompt, instructs the model to answer only from that material,
+                  and returns a citation per answer. Where no API key is
+                  available, the request falls back to a rules-only path instead
+                  of failing.
+                </p>
+              </div>
+              <p class="stack">
+                LLM API · retrieval · citations · fallback path
+              </p>
+            </article>
+            <article class="built-item">
+              <span class="built-item__n">06</span>
+              <div class="built-item__body">
+                <h3>Legacy data migration and query performance.</h3>
+                <p>
+                  Moved product and policy data into the platform with schema
+                  mapping, reconciliation and cutover validation. Cut response
+                  times on high-traffic flows through query optimisation, index
+                  tuning and removing redundant database round-trips. Response
+                  times on those flows fell 35%.
+                </p>
+              </div>
+              <p class="stack">Oracle 11g · PostgreSQL · SQL · JDBC</p>
+            </article>
+          </div>
+        </section>
+        <section class="case-section" id="education">
+          <h2>Education and certifications</h2>
+          <div class="edu">
+            <div class="edu-item">
+              <h3>Degree</h3>
+              <p>
+                BE, Information Technology — International Institute of
+                Information Technology, Pune<span>2019 — 2023</span>
+              </p>
+            </div>
+            <div class="edu-item">
+              <h3>Certifications</h3>
+              <ul>
+                <li>RAG Systems in Practice</li>
+                <li>AWS Cloud Technical Essentials</li>
+                <li>Automation and Scripting with Python</li>
+              </ul>
+            </div>
+            <div class="edu-item">
+              <h3>Location</h3>
+              <p>Pune, India — IST (UTC+5:30)</p>
+            </div>
+            <div class="edu-item">
+              <h3>Open to</h3>
+              <p>
+                Full-time full-stack, Forward Deployed Engineer, and AI Engineer
+                roles
+              </p>
+            </div>
+          </div>
+        </section>
+        <section aria-labelledby="exp-contact" class="section contact">
+          <div class="section-head">
+            <div class="section-head__main">
+              <p class="eyebrow">Next</p>
+              <h2 id="exp-contact">Get in touch.</h2>
+              <p>
+                Open to full-time full-stack, Forward Deployed Engineer, and AI
+                Engineer roles.
+              </p>
+            </div>
+            <div class="section-head__side">Pune, IN<br />IST (UTC+5:30)</div>
+          </div>
+          <a class="contact__mail" href="mailto:shreyashms2501@gmail.com"
+            >shreyashms2501@gmail.com</a
+          >
+          <div class="contact__actions">
+            <a class="btn btn--primary" href="mailto:shreyashms2501@gmail.com"
+              >Email me</a
+            >
+            <a
+              class="btn"
+              href="https://www.linkedin.com/in/shreyash-sharma-908b741a9"
+              rel="noopener"
+              target="_blank"
+              >LinkedIn</a
+            >
+            <a
+              class="btn"
+              href="https://github.com/shreyash-sharma-byte"
+              rel="noopener"
+              target="_blank"
+              >GitHub</a
+            >
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer class="site-foot">
+      <div class="container">
+        <div class="foot-grid">
+          <div class="foot-brand">
+            <p>
+              Made by
+              <a
+                href="https://github.com/shreyash-sharma-byte"
+                rel="noopener"
+                target="_blank"
+                >Shreyash Sharma</a
+              >. Backend systems for financial services, built and supported in
+              production. Pune, India — IST (UTC+5:30).
+            </p>
+          </div>
+          <div>
+            <p class="foot-label">Elsewhere</p>
+            <nav aria-label="Footer" class="foot-nav">
+              <a href="mailto:shreyashms2501@gmail.com">Email</a>
+              <a
+                href="https://github.com/shreyash-sharma-byte"
+                rel="noopener"
+                target="_blank"
+                >GitHub</a
+              >
+              <a
+                href="https://www.linkedin.com/in/shreyash-sharma-908b741a9"
+                rel="noopener"
+                target="_blank"
+                >LinkedIn</a
+              >
+              <a href="work.html">Projects</a>
+              <a href="experience.html">Experience</a>
+            </nav>
+          </div>
+          <div class="foot-meta">
+            Open to work<br />Forward Deployed · AI · Full-stack
+          </div>
+        </div>
+        <div class="foot-bottom">
+          <span>© 2026 Shreyash Sharma</span>
+          <span>Static site · one tiny theme script · no build step</span>
+        </div>
+      </div>
+    </footer>
+    <script defer="" src="assets/theme.js"></script>
+  </body>
+</html>

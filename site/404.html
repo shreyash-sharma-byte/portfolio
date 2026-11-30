@@ -1,0 +1,202 @@
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="#0b0e0d" name="theme-color" />
+    <script data-theme-init="">
+      (function () {
+        var d = document.documentElement;
+        d.classList.add("js");
+        var t = null;
+        try {
+          t = localStorage.getItem("theme");
+        } catch (e) {}
+        if (t === "light" || t === "dark") d.dataset.theme = t;
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.setAttribute("content", t === "light" ? "#f1e9da" : "#0b0e0d");
+      })();
+    </script>
+    <meta content="noindex" name="robots" />
+    <title>Page not found · Shreyash Sharma</title>
+    <meta
+      content="Page not found. Links to the projects, the experience and the contact details are here."
+      name="description"
+    />
+    <link href="assets/favicon.svg" rel="icon" type="image/svg+xml" />
+    <link
+      as="font"
+      crossorigin=""
+      href="assets/fonts/inter-400-700-normal.woff2"
+      rel="preload"
+      type="font/woff2"
+    />
+    <link href="assets/style.css" rel="stylesheet" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-head">
+      <div class="container head-in">
+        <a class="brand" href="index.html">
+          <span class="brand__text"
+            >Shreyash Sharma<small>Systems engineer</small></span
+          >
+        </a>
+        <nav aria-label="Primary" class="nav">
+          <a href="work.html">Projects</a>
+          <a href="experience.html">Experience</a>
+          <a
+            href="https://github.com/shreyash-sharma-byte"
+            rel="noopener"
+            target="_blank"
+            >GitHub</a
+          >
+          <a class="nav-cta" href="mailto:shreyashms2501@gmail.com">Email</a>
+        </nav>
+        <div class="head-tools">
+          <button
+            aria-label="Switch to light mode"
+            class="theme-toggle"
+            data-theme-toggle=""
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="theme-toggle__icon theme-toggle__sun"
+              focusable="false"
+              viewbox="0 0 16 16"
+            >
+              <circle
+                cx="8"
+                cy="8"
+                fill="none"
+                r="3.1"
+                stroke="currentColor"
+                stroke-width="1.4"
+              ></circle>
+              <path
+                d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3.05 3.05l1.13 1.13M11.82 11.82l1.13 1.13M12.95 3.05l-1.13 1.13M4.18 11.82l-1.13 1.13"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-width="1.3"
+              ></path>
+            </svg>
+            <svg
+              aria-hidden="true"
+              class="theme-toggle__icon theme-toggle__moon"
+              focusable="false"
+              viewbox="0 0 16 16"
+            >
+              <path
+                d="M13.2 9.6A5.6 5.6 0 0 1 6.4 2.8a5.7 5.7 0 1 0 6.8 6.8Z"
+                fill="none"
+                stroke="currentColor"
+                stroke-linejoin="round"
+                stroke-width="1.4"
+              ></path>
+            </svg>
+            <span aria-hidden="true" class="theme-toggle__label"></span>
+          </button>
+          <details class="menu">
+            <summary>Menu</summary>
+            <nav aria-label="Primary menu" class="menu-panel">
+              <a href="work.html">Projects</a>
+              <a href="experience.html">Experience</a>
+              <a
+                href="https://github.com/shreyash-sharma-byte"
+                rel="noopener"
+                target="_blank"
+                >GitHub</a
+              >
+              <a
+                href="https://www.linkedin.com/in/shreyash-sharma-908b741a9"
+                rel="noopener"
+                target="_blank"
+                >LinkedIn</a
+              >
+              <a href="mailto:shreyashms2501@gmail.com">Email</a>
+            </nav>
+          </details>
+        </div>
+      </div>
+    </header>
+    <main class="container" id="main">
+      <div class="nf">
+        <p class="eyebrow">Error / no handler</p>
+        <div class="nf__code">404</div>
+        <h1>Page not found</h1>
+        <p>
+          The address may be misspelled, or the page may have been removed.
+          These links go back into the site.
+        </p>
+        <div class="nf-links">
+          <a href="work.html"
+            ><span>Personal projects</span
+            ><span>Six systems, five of them running now</span></a
+          >
+          <a href="experience.html"
+            ><span>Experience</span
+            ><span>Three years of production software</span></a
+          >
+          <a href="index.html"
+            ><span>Home</span
+            ><span>Who I am, what I do, and what I am looking for</span></a
+          >
+        </div>
+        <div class="nf__actions">
+          <a class="btn btn--primary" href="mailto:shreyashms2501@gmail.com"
+            >Email me</a
+          >
+          <a class="btn" href="work.html">See the projects</a>
+        </div>
+      </div>
+    </main>
+    <footer class="site-foot">
+      <div class="container">
+        <div class="foot-grid">
+          <div class="foot-brand">
+            <p>
+              Made by
+              <a
+                href="https://github.com/shreyash-sharma-byte"
+                rel="noopener"
+                target="_blank"
+                >Shreyash Sharma</a
+              >. Backend systems for financial services, built and supported in
+              production. Pune, India — IST (UTC+5:30).
+            </p>
+          </div>
+          <div>
+            <p class="foot-label">Elsewhere</p>
+            <nav aria-label="Footer" class="foot-nav">
+              <a href="mailto:shreyashms2501@gmail.com">Email</a>
+              <a
+                href="https://github.com/shreyash-sharma-byte"
+                rel="noopener"
+                target="_blank"
+                >GitHub</a
+              >
+              <a
+                href="https://www.linkedin.com/in/shreyash-sharma-908b741a9"
+                rel="noopener"
+                target="_blank"
+                >LinkedIn</a
+              >
+              <a href="work.html">Projects</a>
+              <a href="experience.html">Experience</a>
+            </nav>
+          </div>
+          <div class="foot-meta">
+            Open to work<br />Forward Deployed · AI · Full-stack
+          </div>
+        </div>
+        <div class="foot-bottom">
+          <span>© 2026 Shreyash Sharma</span>
+          <span>Static site · one tiny theme script · no build step</span>
+        </div>
+      </div>
+    </footer>
+    <script defer="" src="assets/theme.js"></script>
+  </body>
+</html>
