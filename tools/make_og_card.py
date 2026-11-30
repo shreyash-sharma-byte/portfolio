@@ -10,9 +10,9 @@ regenerating it is one command:
 
     python3 tools/make_og_card.py
 
-Chrome renders it at exactly 1200 x 630, using the site's own self-hosted Inter
-and JetBrains Mono files. It follows The Register: dark ground, ember signal,
-hairlines, no cards, no monogram.
+Chrome renders it at exactly 1200 x 630, using the site's own self-hosted
+Instrument Sans and IBM Plex Mono files. It follows Signal: cool ink ground,
+citron signal, hairlines, no cards, no monogram.
 
 Standard library only.
 """
@@ -58,9 +58,9 @@ def font_css(fonts: Path) -> str:
         )
 
     return "\n".join((
-        face("Inter", "inter-400-700-normal.woff2", "400 700"),
-        face("JetBrains Mono", "jetbrains-mono-400-normal.woff2", "400"),
-        face("JetBrains Mono", "jetbrains-mono-500-normal.woff2", "500"),
+        face("Instrument Sans", "instrument-sans-400-700-normal.woff2", "400 700"),
+        face("IBM Plex Mono", "ibm-plex-mono-400-normal.woff2", "400"),
+        face("IBM Plex Mono", "ibm-plex-mono-500-normal.woff2", "500"),
     ))
 
 
@@ -71,55 +71,58 @@ CARD = """<!doctype html>
 html, body {{ margin: 0; padding: 0; width: {W}px; height: {H}px; }}
 body {{
   box-sizing: border-box; padding: 38px 56px 30px;
-  background: #0b0e0d; color: #ecebe2; overflow: hidden;
-  font-family: "Inter", system-ui, sans-serif;
-  border-top: 4px solid #ff7a4d;
+  background:
+    radial-gradient(900px 420px at 88% -10%, rgb(200 247 81 / .08), transparent 62%),
+    #070c0e;
+  color: #f2f5ef; overflow: hidden;
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  border-top: 4px solid #c8f751;
   display: flex; flex-direction: column; justify-content: space-between;
 }}
 .top {{ display: flex; align-items: baseline; justify-content: space-between; gap: 24px; }}
 .brand {{ font-size: 16px; font-weight: 600; letter-spacing: -.01em; }}
 .brand small {{
-  margin-left: 12px; font-family: "JetBrains Mono", monospace;
-  font-size: 11px; font-weight: 400; letter-spacing: .02em; color: #98a298;
+  margin-left: 12px; font-family: "IBM Plex Mono", monospace;
+  font-size: 12px; font-weight: 400; letter-spacing: .02em; color: #8c9a94;
 }}
 .place {{
-  font-family: "JetBrains Mono", monospace; font-size: 11px;
-  letter-spacing: .02em; color: #98a298;
+  font-family: "IBM Plex Mono", monospace; font-size: 12px;
+  letter-spacing: .02em; color: #8c9a94;
 }}
 .mid {{ max-width: 1010px; }}
 .eyebrow {{
   display: inline-flex; align-items: center; gap: 9px;
-  font-family: "JetBrains Mono", monospace; font-size: 12px;
-  font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: #98a298;
+  font-family: "IBM Plex Mono", monospace; font-size: 12px;
+  font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: #8c9a94;
 }}
-.eyebrow::before {{ content: ""; width: 6px; height: 6px; background: #ff7a4d; }}
+.eyebrow::before {{ content: ""; width: 6px; height: 6px; background: #c8f751; }}
 .name {{
-  margin: 20px 0 0; font-size: 56px; font-weight: 600;
-  letter-spacing: -.045em; line-height: 1.02; color: #ecebe2;
+  margin: 20px 0 0; font-size: 76px; font-weight: 600;
+  letter-spacing: -.05em; line-height: .98; color: #f2f5ef;
 }}
 .lede {{
-  margin: 18px 0 0; font-size: 20px; line-height: 1.6;
-  color: #c5cbc2; max-width: 900px;
+  margin: 18px 0 0; font-size: 21px; line-height: 1.55;
+  color: #c2ccc6; max-width: 900px;
 }}
-.foot {{ border-top: 1px solid #3a443d; padding-top: 16px; }}
+.foot {{ border-top: 1px solid #334244; padding-top: 16px; }}
 .metrics {{ display: flex; gap: 0; }}
-.metric {{ flex: 1; border-right: 1px solid #242b27; padding-right: 18px; }}
+.metric {{ flex: 1; border-right: 1px solid #1d292c; padding-right: 18px; }}
 .metric + .metric {{ padding-left: 18px; }}
 .metric:last-child {{ border-right: 0; }}
 .metric b {{
-  display: block; font-family: "JetBrains Mono", monospace;
-  font-size: 26px; font-weight: 500; letter-spacing: -.03em; color: #ecebe2;
+  display: block; font-family: "IBM Plex Mono", monospace;
+  font-size: 26px; font-weight: 500; letter-spacing: -.03em; color: #f2f5ef;
 }}
 .metric span {{
-  display: block; margin-top: 4px; font-family: "JetBrains Mono", monospace;
-  font-size: 11px; letter-spacing: .04em; color: #98a298;
+  display: block; margin-top: 4px; font-family: "IBM Plex Mono", monospace;
+  font-size: 12px; letter-spacing: .04em; color: #8c9a94;
 }}
 .url {{
   display: flex; justify-content: space-between; gap: 24px;
-  margin-top: 14px; font-family: "JetBrains Mono", monospace;
-  font-size: 11px; letter-spacing: .02em; color: #98a298;
+  margin-top: 14px; font-family: "IBM Plex Mono", monospace;
+  font-size: 12px; letter-spacing: .02em; color: #8c9a94;
 }}
-.url a {{ color: #ff7a4d; text-decoration: none; }}
+.url a {{ color: #c8f751; text-decoration: none; }}
 </style></head>
 <body>
   <div class="top">

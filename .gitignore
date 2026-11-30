@@ -9,3 +9,7 @@ resume/
 __pycache__/
 *.pyc
 .DS_Store
+
+# Work-specific Oracle notes and migration workspace — not for the public repo.
+docs/oracle-*.md
+migration/

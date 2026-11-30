@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Shreyash Sharma">
-  <rect width="64" height="64" rx="10" fill="#ff7a4d"/>
-  <text x="32" y="43" text-anchor="middle"
-        font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif"
-        font-size="27" font-weight="600" fill="#0b0e0d">S</text>
+  <rect width="64" height="64" rx="8" fill="#c8f751"/>
+  <text x="32" y="45" text-anchor="middle"
+        font-family="Instrument Sans, system-ui, -apple-system, 'Segoe UI', sans-serif"
+        font-size="34" font-weight="600" letter-spacing="-1" fill="#0b1400">S</text>
 </svg>

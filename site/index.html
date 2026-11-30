@@ -4,7 +4,7 @@
   <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1" name="viewport" />
-    <meta content="#0b0e0d" name="theme-color" />
+    <meta content="#070c0e" name="theme-color" />
     <script data-theme-init="">
       (function () {
         var d = document.documentElement;
@@ -15,7 +15,7 @@
         } catch (e) {}
         if (t === "light" || t === "dark") d.dataset.theme = t;
         var m = document.querySelector('meta[name="theme-color"]');
-        if (m) m.setAttribute("content", t === "light" ? "#f1e9da" : "#0b0e0d");
+        if (m) m.setAttribute("content", t === "light" ? "#f2f3ed" : "#070c0e");
       })();
     </script>
     <title>Shreyash Sharma — Forward Deployed Engineer</title>
@@ -27,7 +27,7 @@
     <link
       as="font"
       crossorigin=""
-      href="assets/fonts/inter-400-700-normal.woff2"
+      href="assets/fonts/instrument-sans-400-700-normal.woff2"
       rel="preload"
       type="font/woff2"
     />
@@ -293,6 +293,22 @@
                 </dd>
               </div>
             </dl>
+            <svg
+              aria-hidden="true"
+              class="hero__trace"
+              focusable="false"
+              viewbox="0 0 360 150"
+            >
+              <g class="trace-grid" fill="none" stroke="currentColor" stroke-width="1">
+                <path d="M0 30H360M0 70H360M0 110H360" />
+                <path d="M30 0V150M90 0V150M150 0V150M210 0V150M270 0V150M330 0V150" />
+              </g>
+              <path
+                class="trace-line"
+                d="M0 96H96l12-6 8 30 10-62 12 44 9-20 11 6H360"
+              />
+              <circle class="trace-dot" cx="138" cy="58" r="3.5" />
+            </svg>
           </div>
         </div>
       </section>
@@ -303,7 +319,7 @@
       >
         <div class="section-head">
           <div class="section-head__main">
-            <p class="eyebrow">01 / Skills</p>
+            <p class="eyebrow">Skills</p>
             <h2 id="skills-title">What I work with.</h2>
             <p>
               The tools I reach for, grouped by the work they do. The case pages
@@ -396,7 +412,7 @@
       >
         <div class="section-head">
           <div class="section-head__main">
-            <p class="eyebrow">02 / Experience</p>
+            <p class="eyebrow">Experience</p>
             <h2 id="exp-title">What the job involved.</h2>
             <p>
               Three years building on an insurance platform in Pune: business
@@ -451,7 +467,7 @@
       >
         <div class="section-head">
           <div class="section-head__main">
-            <p class="eyebrow">03 / Projects</p>
+            <p class="eyebrow">Projects</p>
             <h2 id="projects-title">Six systems built on my own time.</h2>
             <p>
               Personal projects, built outside work. Five are running now, and
@@ -704,7 +720,7 @@
       >
         <div class="section-head">
           <div class="section-head__main">
-            <p class="eyebrow">04 / Contact</p>
+            <p class="eyebrow">Contact</p>
             <h2 id="contact-title">Get in touch.</h2>
             <p>
               Open to full-time full-stack, Forward Deployed Engineer, and AI

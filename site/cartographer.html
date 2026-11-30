@@ -4,7 +4,7 @@
   <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1" name="viewport" />
-    <meta content="#0b0e0d" name="theme-color" />
+    <meta content="#070c0e" name="theme-color" />
     <script data-theme-init="">
       (function () {
         var d = document.documentElement;
@@ -15,7 +15,7 @@
         } catch (e) {}
         if (t === "light" || t === "dark") d.dataset.theme = t;
         var m = document.querySelector('meta[name="theme-color"]');
-        if (m) m.setAttribute("content", t === "light" ? "#f1e9da" : "#0b0e0d");
+        if (m) m.setAttribute("content", t === "light" ? "#f2f3ed" : "#070c0e");
       })();
     </script>
     <title>Living Codebase Cartographer · Shreyash Sharma</title>
@@ -27,7 +27,7 @@
     <link
       as="font"
       crossorigin=""
-      href="assets/fonts/inter-400-700-normal.woff2"
+      href="assets/fonts/instrument-sans-400-700-normal.woff2"
       rel="preload"
       type="font/woff2"
     />
@@ -170,7 +170,7 @@
           that opens from the filesystem.
         </p>
       </div>
-      <p class="project-what" style="margin-top: 14px">
+      <p class="project-what">
         <b>In plain terms:</b> Point it at unfamiliar code and it produces a
         map: what calls what, where the data goes, and what breaks if you change
         something.

@@ -28,6 +28,9 @@ Two rules from it, repeated here because they matter most:
 | `docs/keycloak-consolidation.md` | Identity-provider consolidation, per-realm origins, and the login-page work (including why the credentials panels need a template override). |
 | `docs/jvm-tuning.md` | JVM memory model, every flag set and why, how to measure, and the traps in reading the numbers. |
 | `docs/consolidation-plan.md` | Shared-infrastructure plan, with the honest measured results (including one that contradicted the estimate). |
+| `docs/oracle-build-guide.md` | The Oracle rebuild: target design (one Postgres, one Keycloak, two realms), 16 steps with proof commands, JVM tuning on the server, and a source list per topic. |
+| `docs/oracle-migration.md` | The same migration as a short runbook: sizes, risks, rollback. |
+| `migration/collect.sh` | Packages the laptop deployment for transfer (dereferences the jar symlinks, dumps the databases, includes the env files). |
 | `screenshots/` | 27 images captured from the **live deployments**, at desktop (1280px) and phone (390px) width. |
 | `site/` | The deployed site: ten hand-written pages (including a 404), one stylesheet, one tiny theme script, self-hosted fonts, no build step. |
 
@@ -67,8 +70,9 @@ for the client, and `banking-microservices` for the platform.
 ## Where it stands
 
 1. **The site is live.** It deploys from `site/` to GitHub Pages on every push to
-   `main` — <https://shreyash-sharma-byte.github.io/portfolio/>. The deployed
-   content matches the working tree.
+   `main` — <https://shreyash-sharma-byte.github.io/portfolio/>. The live
+   deployment is the previous committed version; the local working tree holds
+   the Signal visual pass, uncommitted and unpushed.
 2. **The live demos are stable.** Each app owns its own Tailscale Funnel hostname
    (`shreyash-*.tailae7ebb.ts.net`), so links do not rotate. Verify them with
    `python3 tools/check_demos.py`; read the current addresses from
@@ -81,79 +85,120 @@ for the client, and `banking-microservices` for the platform.
 
 ## The design system
 
-The site is **The Register**: a dark, ruled engineering record, with a light
-daylight mode. The local structure and copy are untouched; the design is a dark
-ground with one ember signal by default, a 64ch reading column and an evidence
-margin to its right, hairlines instead of boxes, and no cards. The header toggle
-switches to the light Register, which keeps the same grid, type and plates on
-warm parchment with terracotta and moss. A short ember registration mark opens
-each section rule, and a quiet folio number sits in the evidence margin.
+The site is **Signal**: a cool ink field, one citron signal, and a ruled
+12-column page. The local structure, page order and copy are untouched. The
+design is a dark ground by default, a light daylight mode, hairlines instead of
+boxes, open rows instead of cards, and a single numbering system. The header
+switch changes mode; the site is dark and fully readable without JavaScript.
 
-- **Ground (dark):** `#0b0e0d`, over a short top gradient from `#0d1210` and a
-  faint ember wash. Body text `#c5cbc2` at 17px/1.7 (11.7:1), headings
-  `#ecebe2` (16.2:1), muted metadata `#98a298` (7.4:1). One accent: ember
-  `#ff7a4d` (7.5:1) for primary actions, section marks and the current page,
-  with `#140a06` on the accent — never white. Live status is lime `#b3e37e`
-  (13.1:1); limitations use `#efc26d` (11.6:1). Hairlines `#242b27` /
-  `#3a443d`; controls `#5c6b61` (3.5:1 against the ground).
-- **Light mode:** parchment `#f1e9da`, lifted at the top toward `#f5efe3`;
-  surface and evidence wells `#f7f1e4`; ink headings `#1b1811` (14.7:1), body
-  `#3c372b` (9.8:1), muted metadata `#665e4e` (5.3:1). Terracotta `#a33d17`
-  (5.4:1) for primary actions and marks, cream `#fdf7ea` on the accent
-  (6.1:1), moss `#3a6a37` (5.3:1) for live, ochre `#7c5009` (5.8:1) for
-  limitations, warm hairlines `#dcd0ba` / `#c4b496`, controls `#8f8168`
-  (3.2:1). The reading column, evidence margin, plates and topology plates are
-  identical; only the palette changes.
-- **Type:** Inter for prose, JetBrains Mono for facts only — numbers, dates,
-  ports, versions, `file:line`, table headers. Nothing below 12px. Hero name
-  56px, page title 44px, section title 30px, project title 24px, body 17px.
-  Headings are set tight; labels are tracked mono.
-- **Layout:** 1120px container. Prose is capped at 64ch and never crosses into
-  the evidence margin, where the profile facts, project plates, per-role stacks,
-  contents folios and wide technical evidence sit. Sections are separated by
-  rules, not bands; the project rows stay open.
+- **Ground (dark):** `#070c0e`, lifting to `#0a1114` at the top under a faint
+  citron wash and a cool sheen; surfaces `#0d1417` / `#121c1f`. Headings
+  `#f2f5ef` (17.9:1), body `#c2ccc6` (11.9:1), muted metadata `#8c9a94`
+  (6.7:1). The signal is citron `#c8f751` (15.8:1), hover `#ddff7a`; the
+  accent fill is the same citron with `#0b1400` on it (15.1:1). Live is mint
+  `#6fe3b0` (12.4:1); limitations use amber `#ffc24b` (12.2:1). Hairlines
+  `#1d292c` / `#334244`; controls `#697a74` (4.3:1).
+- **Light mode:** cool bone `#f2f3ed`, lifted to `#f8f9f4`; surfaces `#fafaf6`
+  / `#e7e9e1`. Ink headings `#0a1317` (16.8:1), body `#33423f` (9.5:1),
+  muted metadata `#5c6c66` (5.0:1). Link and mark citron becomes deep olive
+  `#3d5c00` (6.9:1) for contrast; the fill stays the same bright citron
+  `#c8f751` (hover `#bdec48`) with `#0b1400` on it, so both modes share one
+  signal family. Live is `#166b4a` (5.8:1); limitations `#7a4a00` (6.7:1).
+  Hairlines `#d6d9cf` / `#b8bfaf`; controls `#7b8880` (3.3:1).
+- **Type:** two self-hosted families. Instrument Sans (variable 400–700) for
+  prose and display; IBM Plex Mono (400/500) for facts only — numbers, dates,
+  ports, versions, `file:line`, table figures. UI labels are never below 12px;
+  the monospace architecture diagrams fall to 11px at 360px so a 48-column
+  plate fits without horizontal scrolling. Desktop: hero 112px, page title
+  68px, section title 48px, project title 40px, lede 21px, body 17.5px, labels
+  12px. Display headings use weight 600 and tight tracking; labels use tracked
+  sans, not mono.
+- **Mobile type scale (deliberate, not a shrunken desktop clamp):** at 760px
+  and below the tokens are re-pointed to hero 56, page title 40, section 31,
+  project 28, lede 19, body 17, small 15, caption 14, meta 13, label 12. At
+  380px and below: hero 52, page title 38, section 28, project 26, lede 18;
+  body stays 17, labels stay 12. The 390px view therefore uses 56/40/31/28/19
+  and the 360px view uses 52/38/28/26/18; both were rendered and checked.
+- **Layout:** a `1240px` container with a 48px maximum gutter and a 12-column
+  grid. At 1440 the outer margin is 100px and the content width 1144px; at 1280
+  the same 1240px canvas leaves a 20px outer margin. The hero name runs the
+  full measure; the intro is six columns, the profile and signal trace occupy
+  the five-column evidence column. Section heads are a masthead: label left,
+  mode/period readout right, then the title in six columns and its intro in the
+  other six. Project rows put the text in six columns and a five-column,
+  roughly 460px evidence plate at 1440. Case pages hang a four-column section
+  title and give the evidence seven columns; prose caps at 64ch and project
+  descriptions at 58ch. The 1240px canvas was chosen after comparing 1200,
+  1240 and 1280 at 1440 and checking the 1280 viewport for overflow: it gives
+  the plates and the right column more authority without pushing running prose
+  past a readable measure. The footer is a 4/3/3 grid.
+- **Numbering:** one system only — the six project numbers `01`–`06` on
+  `index.html` and `work.html`, and the matching short rows. Removed in this
+  pass: the `01`–`04` home section numerals in the eyebrows and the large
+  margin folios; the `data-folio` chapter numbers on work, experience and all
+  six case heads; the per-section counters on case and experience pages; the
+  auto-numbered contents entries; the `01`–`10` skills ledger numbers; the
+  `01`–`04` experience bullets; the `01`–`06` "What I built" numbers; and the
+  per-page `Fig. 01` caption prefixes. Ordered flows and decision lists now use
+  an accent dash or a ruled sequence, not a second numeral layer. Fact numbers
+  in tables, ports, versions, dates and metrics are untouched. The `404` stays
+  because it is an HTTP status code, not a folio.
 - **No cards:** project entries are open rows; skills, impact, built work and
   education are hairline lists; screenshots are single-column evidence plates
-  matted in a hairline and a soft shadow; the architecture is a ruled topology
-  plate that now hugs its diagram instead of stretching to the column. Prose is
-  never boxed. The contents index is a wrapped row of numbered entries between
-  rules, not a grid of cells.
-- **One accent, used sparingly:** the ember mark starts section rules, page-head
-  rules, eyebrows, pre-captions, "The decision" labels and the contents lines.
-  Case-file read links and the contact address carry the accent; secondary
-  actions stay ink and underline on hover. The 404 status number becomes a
-  large, quiet folio in the evidence margin at wide widths.
+  with a hairline and matte; the architecture is a ruled topology plate; the
+  contents index is a wrapped row of unnumbered links between rules. A project
+  row answers the cursor with a signal sweep on its top rule, a soft citron
+  wash and a plate that lifts; the plate's hard offset is a print-registration
+  detail, not a card shadow. Nothing in the reading path is boxed.
+- **The signal, used sparingly:** the hero name ends on one citron square; the
+  hero carries a hairline signal trace drawn in citron; section rules begin
+  with a 6px square and a short rule; the primary action, nav Email and
+  "The decision" labels carry the fill; the case-page section titles hang and
+  stay sticky while the evidence column scrolls; the contact address is set
+  large over a signal rule; the 404 status is the only large solid number.
+  Light mode keeps the same marks in olive for contrast and the same citron
+  fills, so it reads as a daylight sibling rather than a second skin.
 - **One tiny theme script:** `site/assets/theme.js` toggles and stores the
-  light/dark choice; an inline head script applies it before paint, so there is
-  no flash. Dark is the default; the borderless toggle shows the mode it will
-  switch to (sun/Light in dark, moon/Dark in light) and updates `theme-color`.
-  Without JavaScript the site is dark and the toggle is hidden. The mobile menu
-  is a native `<details>`; the case and experience contents are static anchors.
-  There is no command palette, clock, filter, rail or status bar. One short
-  CSS-only hero rise and availability pulse respect `prefers-reduced-motion`.
-- **Print:** A4, ink on white, navigation and pager hidden, section folios and
-  registration marks removed from paper, evidence kept. Phone captures keep
+  choice; an inline head script applies it before paint, so there is no flash.
+  Dark is the default. The switch is a 56×28 track with a citron knob and a
+  40px hit area; it updates `aria-label`, `title` and `theme-color`. Without
+  JavaScript the site is dark, the switch is hidden and the nav border is not
+  drawn. The mobile menu is a native `<details>`; contents are static anchors.
+  There is no command palette, clock, filter, rail, status bar or view
+  transition. CSS-only motion is a short hero rise (transform only, so content
+  is never hidden if animations do not run), the signal trace draw, section
+  marks that draw as they enter, a live availability ring and a 2px read
+  progress rule under the header (the last two only where scroll-driven CSS
+  exists). All of it respects `prefers-reduced-motion`.
+- **Print:** A4, ink on white, navigation, footer, pager, contents and hero
+  actions hidden. Section marks, the hero dot, the signal trace, the plate
+  offset and the hero decoration are removed from paper; evidence, tables and
+  screenshots stay. The hero name prints black, the skills ledger keeps its
+  desktop label/definition split, long diagrams wrap, and phone captures keep
   their native width.
 
-`site/assets/style.css` is the whole system. The shared frame is a 64px sticky
+`site/assets/style.css` is the whole system. The shared frame is a 68px sticky
 header (name as the mark, no monogram), the four-link nav with a hairline-
-separated theme control, and the ruled footer on its own quiet surface.
-The home is hero → skills → experience → three detailed project rows + three
-short rows → contact. The work page repeats the three detailed rows and three
-short rows. Experience is the role, skills, impact, what I built (stack in the
-evidence margin), education and contact. Case pages use the **local original
-section order and copy**, with a static contents index and single-column
-evidence plates.
+separated theme switch, and the ruled footer on its own quiet surface. The
+home is hero → skills → experience → three detailed project rows + three short
+rows → contact. The work page repeats the three detailed rows and three short
+rows. Experience is the role, skills, impact, what I built (stack under each
+item), education and contact. Case pages use the **local original section order
+and copy**, with a static, unnumbered contents index and single-column evidence
+plates. Section titles on case pages and experience hang in a four-column left
+rail and stick while their content scrolls at wide widths; they fall above the
+content below 981px. The footer shares the 12-column grid instead of inventing
+a third column.
 
 Every case page keeps its own titles and order — `Architecture`, `Key
 decisions`, `Verified metrics`, `The running product` / `Services and ports` /
 `Phase status` / `Screenshots`, `Before sign-in`, `Known limitations` where
 present, and `Source` — rather than being normalised to one template. Each case
-ends with a wrapped previous/next pager (with `All projects` and `Back to top`)
-and keeps continuous figure numbering; phone captures are capped at their native
-width. Wide tables are keyboard-focusable scroll regions with a narrow-width
-hint. The pages stay ten: `index.html`, `work.html`, `experience.html`,
-`404.html` and six case files.
+ends with a wrapped previous/next pager (with `All projects` and `Back to top`).
+Figures are captioned, not numbered by page. Phone captures are capped at their
+native width. Wide tables are keyboard-focusable scroll regions with a
+narrow-width hint. The pages stay ten: `index.html`, `work.html`,
+`experience.html`, `404.html` and six case files.
 
 ## Where the fuller hosting record lives
 
