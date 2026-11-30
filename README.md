@@ -28,9 +28,7 @@ Two rules from it, repeated here because they matter most:
 | `docs/keycloak-consolidation.md` | Identity-provider consolidation, per-realm origins, and the login-page work (including why the credentials panels need a template override). |
 | `docs/jvm-tuning.md` | JVM memory model, every flag set and why, how to measure, and the traps in reading the numbers. |
 | `docs/consolidation-plan.md` | Shared-infrastructure plan, with the honest measured results (including one that contradicted the estimate). |
-| `docs/oracle-build-guide.md` | The Oracle rebuild: target design (one Postgres, one Keycloak, two realms), 16 steps with proof commands, JVM tuning on the server, and a source list per topic. |
-| `docs/oracle-migration.md` | The same migration as a short runbook: sizes, risks, rollback. |
-| `migration/collect.sh` | Packages the laptop deployment for transfer (dereferences the jar symlinks, dumps the databases, includes the env files). |
+| `docs/oracle-build-guide.md` | The Oracle handbook: concepts per layer (network, processes, data, identity, memory) each anchored to this system, then 16 build steps with proofs, then operations and diagnosis. |
 | `screenshots/` | 27 images captured from the **live deployments**, at desktop (1280px) and phone (390px) width. |
 | `site/` | The deployed site: ten hand-written pages (including a 404), one stylesheet, one tiny theme script, self-hosted fonts, no build step. |
 
@@ -110,14 +108,14 @@ switch changes mode; the site is dark and fully readable without JavaScript.
   ports, versions, `file:line`, table figures. UI labels are never below 12px;
   the monospace architecture diagrams fall to 11px at 360px so a 48-column
   plate fits without horizontal scrolling. Desktop: hero 112px, page title
-  68px, section title 48px, project title 40px, lede 21px, body 17.5px, labels
+  68px, section title 48px, project title 40px, lede 21px, body 17px, labels
   12px. Display headings use weight 600 and tight tracking; labels use tracked
   sans, not mono.
 - **Mobile type scale (deliberate, not a shrunken desktop clamp):** at 760px
   and below the tokens are re-pointed to hero 56, page title 40, section 31,
-  project 28, lede 19, body 17, small 15, caption 14, meta 13, label 12. At
+  project 28, lede 19, body 14, small 14, caption 14, meta 13, label 12. At
   380px and below: hero 52, page title 38, section 28, project 26, lede 18;
-  body stays 17, labels stay 12. The 390px view therefore uses 56/40/31/28/19
+  body stays 14, labels stay 12. The 390px view therefore uses 56/40/31/28/19
   and the 360px view uses 52/38/28/26/18; both were rendered and checked.
 - **Layout:** a `1240px` container with a 48px maximum gutter and a 12-column
   grid. At 1440 the outer margin is 100px and the content width 1144px; at 1280
