@@ -716,10 +716,9 @@ html.js .theme-toggle {
 
 .site-foot {
   position: relative;
-  margin-top: 0;
   border-top: 1px solid var(--line-strong);
   background: var(--surface);
-  padding-block: 3.4rem 1.5rem;
+  padding-block: 1.5rem;
 }
 
 .site-foot::before {
@@ -732,114 +731,36 @@ html.js .theme-toggle {
   background: var(--accent);
 }
 
-.foot-grid {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: var(--col-gap);
-  align-items: start;
-}
-
-.foot-brand {
-  grid-column: 1 / span 4;
-}
-
-.foot-grid > div:nth-child(2) {
-  grid-column: 6 / span 3;
-}
-
-.foot-meta {
-  grid-column: 10 / span 3;
-}
-
-.foot-brand p {
-  font-size: var(--fs-caption);
-  line-height: 1.7;
-  color: var(--muted);
-  max-width: 46ch;
-}
-
-.foot-brand a {
-  color: var(--text-2);
-  text-decoration: none;
-}
-.foot-brand a:hover {
-  color: var(--accent);
-  text-decoration: underline;
-}
-
-.foot-label {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-family: var(--sans);
-  font-size: var(--fs-label);
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 0.7rem;
-}
-
-.foot-label::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  flex: none;
-  background: var(--accent);
-}
-
-.foot-nav {
+.foot-in {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.3rem 0.95rem;
-}
-
-.foot-nav a {
-  font-family: var(--sans);
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--text-2);
-  text-decoration: none;
-}
-
-.foot-nav a:hover {
-  color: var(--accent);
-  text-decoration: underline;
-}
-
-.foot-meta {
-  font-family: var(--mono);
-  font-size: var(--fs-label);
-  letter-spacing: 0.01em;
-  line-height: 1.75;
-  color: var(--muted);
-  white-space: normal;
-}
-
-.foot-meta::before {
-  content: "";
-  display: inline-block;
-  width: 5px;
-  height: 5px;
-  margin-right: 0.45rem;
-  border-radius: 50%;
-  background: var(--live);
-  vertical-align: 0.12em;
-}
-
-.foot-bottom {
-  display: flex;
-  flex-wrap: wrap;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 0.5rem;
-  margin-top: 2.4rem;
-  padding-top: 0.9rem;
-  border-top: 1px solid var(--line);
+  gap: 0.55rem 2rem;
   font-family: var(--mono);
   font-size: var(--fs-label);
   letter-spacing: 0.01em;
   color: var(--muted);
 }
+
+.foot-in p {
+  margin: 0;
+}
+
+.foot-top {
+  color: var(--text-2);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition:
+    color 150ms var(--ease),
+    border-color 150ms var(--ease);
+}
+
+.foot-top:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
 
 body,
 .site-head,
@@ -3296,21 +3217,6 @@ h2.section-title::before {
     gap: 0.15rem 1.5rem;
   }
 
-  .foot-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.6rem;
-  }
-  .foot-brand,
-  .foot-grid > div:nth-child(2),
-  .foot-meta {
-    grid-column: 1;
-  }
-  .foot-meta {
-    white-space: normal;
-  }
-  .foot-bottom {
-    margin-top: 2rem;
-  }
 }
 
 @media (max-width: 760px) {
@@ -3452,11 +3358,9 @@ h2.section-title::before {
     font-size: 1.3rem;
   }
 
-  .foot-grid {
-    gap: 1.5rem;
-  }
-  .foot-bottom {
+  .foot-in {
     flex-direction: column;
+    align-items: flex-start;
   }
 }
 
@@ -3648,7 +3552,6 @@ h2.section-title::before {
   .page-head::before,
   .page-head::after,
   .more__title::before,
-  .foot-label::before,
   .project::before,
   .project::after,
   .project__fig::before,
@@ -4579,46 +4482,14 @@ h2.section-title::before {
     </main>
     <footer class="site-foot">
       <div class="container">
-        <div class="foot-grid">
-          <div class="foot-brand">
-            <p>
-              Made by
-              <a
-                href="https://github.com/shreyash-sharma-byte"
-                rel="noopener"
-                target="_blank"
-                >Shreyash Sharma</a
-              >. Backend systems for financial services, built and supported in
-              production. Pune, India — IST (UTC+5:30).
-            </p>
-          </div>
-          <div>
-            <p class="foot-label">Elsewhere</p>
-            <nav aria-label="Footer" class="foot-nav">
-              <a href="mailto:shreyashms2501@gmail.com">Email</a>
-              <a
-                href="https://github.com/shreyash-sharma-byte"
-                rel="noopener"
-                target="_blank"
-                >GitHub</a
-              >
-              <a
-                href="https://www.linkedin.com/in/shreyash-sharma-908b741a9"
-                rel="noopener"
-                target="_blank"
-                >LinkedIn</a
-              >
-              <a href="site/work.html">Projects</a>
-              <a href="site/experience.html">Experience</a>
-            </nav>
-          </div>
-          <div class="foot-meta">
-            Open to work<br />Forward Deployed · AI · Full-stack
-          </div>
-        </div>
-        <div class="foot-bottom">
-          <span>© 2026 Shreyash Sharma</span>
-          <span>Static site · one tiny theme script · no build step</span>
+        <div class="foot-in">
+          <p>
+            © 2026 Shreyash Sharma
+            <span>· Static site, no build step</span>
+          </p>
+          <a class="foot-top" href="#main"
+            >Back to top <span aria-hidden="true">↑</span></a
+          >
         </div>
       </div>
     </footer>

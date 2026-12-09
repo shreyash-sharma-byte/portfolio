@@ -68,11 +68,14 @@ PHRASE_ALLOWLIST: dict[str, set[str]] = {
 # Short words checked on word boundaries so they cannot match inside other words.
 WORD_PHRASES = ("todo", "tbd", "xxx", "fixme")
 
+# The footer is one quiet line: the credit, the colophon, and a link back to the
+# top. Contact links live in the header and in the contact section, so the footer
+# deliberately does not repeat them.
 FOOTER_REQUIRED = (
-    "Made by",
-    "https://github.com/shreyash-sharma-byte",
-    "https://www.linkedin.com/in/shreyash-sharma-908b741a9",
-    "mailto:shreyashms2501@gmail.com",
+    "© 2026 Shreyash Sharma",
+    "Static site, no build step",
+    'class="foot-top"',
+    'href="#main"',
 )
 
 REQUIRED_HEAD = (
@@ -124,9 +127,13 @@ def check_page(path: Path, site: Path) -> tuple[list[str], list[str]]:
     if 'class="skip"' not in src:
         errors.append("no skip link")
 
-    for needle in FOOTER_REQUIRED:
-        if needle not in src:
-            errors.append(f"footer missing: {needle}")
+    footer = re.search(r'<footer class="site-foot">.*?</footer>', src, re.S)
+    if not footer:
+        errors.append("no site footer")
+    else:
+        for needle in FOOTER_REQUIRED:
+            if needle not in footer.group(0):
+                errors.append(f"footer missing: {needle}")
 
     # JSON-LD is data, not script; app.js is the progressive enhancement.
     # Neither is flagged: JavaScript is part of the current design.
