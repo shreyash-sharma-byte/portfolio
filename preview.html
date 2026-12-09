@@ -4484,8 +4484,7 @@ h2.section-title::before {
       <div class="container">
         <div class="foot-in">
           <p>
-            © 2026 Shreyash Sharma
-            <span>· Static site, no build step</span>
+            © <span data-year="">2026</span> Shreyash Sharma
           </p>
           <a class="foot-top" href="#main"
             >Back to top <span aria-hidden="true">↑</span></a
@@ -4555,6 +4554,13 @@ h2.section-title::before {
   updateTenure();
 })();
 
+
+(function () {
+  var nodes = document.querySelectorAll("[data-year]");
+  if (!nodes.length) return;
+  var year = String(new Date().getFullYear());
+  nodes.forEach(function (node) { node.textContent = year; });
+})();
 </script>
   </body>
 </html>

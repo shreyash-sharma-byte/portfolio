@@ -58,3 +58,10 @@
   }
   updateTenure();
 })();
+
+(function () {
+  var nodes = document.querySelectorAll("[data-year]");
+  if (!nodes.length) return;
+  var year = String(new Date().getFullYear());
+  nodes.forEach(function (node) { node.textContent = year; });
+})();

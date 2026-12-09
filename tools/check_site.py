@@ -72,8 +72,9 @@ WORD_PHRASES = ("todo", "tbd", "xxx", "fixme")
 # top. Contact links live in the header and in the contact section, so the footer
 # deliberately does not repeat them.
 FOOTER_REQUIRED = (
-    "© 2026 Shreyash Sharma",
-    "Static site, no build step",
+    "©",
+    "Shreyash Sharma",
+    'data-year',
     'class="foot-top"',
     'href="#main"',
 )
