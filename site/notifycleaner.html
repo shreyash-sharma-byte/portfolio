@@ -1,0 +1,304 @@
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="#070c0e" name="theme-color" />
+    <script data-theme-init="">
+      (function () {
+        var d = document.documentElement;
+        d.classList.add("js");
+        var t = null;
+        try {
+          t = localStorage.getItem("theme");
+        } catch (e) {}
+        if (t === "light" || t === "dark") d.dataset.theme = t;
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.setAttribute("content", t === "light" ? "#f2f3ed" : "#070c0e");
+      })();
+    </script>
+    <title>NotifyCleaner — on-device notification filter · Shreyash Sharma</title>
+    <meta
+      content="An Android app that clears junk notifications on the device with an 18 KB classifier over TF-IDF n-grams, guard rules for codes and payments, and no network by default."
+      name="description"
+    />
+    <link href="assets/favicon.svg" rel="icon" type="image/svg+xml" />
+    <link
+      as="font"
+      crossorigin=""
+      href="assets/fonts/instrument-sans-400-700-normal.woff2"
+      rel="preload"
+      type="font/woff2"
+    />
+    <meta content="website" property="og:type" />
+    <meta
+      content="NotifyCleaner — on-device notification filter · Shreyash Sharma"
+      property="og:title"
+    />
+    <meta
+      content="An Android app that clears junk notifications on the device with an 18 KB classifier over TF-IDF n-grams, guard rules for codes and payments, and no network by default."
+      property="og:description"
+    />
+    <meta
+      content="https://shreyash-sharma-byte.github.io/portfolio/assets/og-card.png"
+      property="og:image"
+    />
+    <meta
+      content="https://shreyash-sharma-byte.github.io/portfolio/notifycleaner.html"
+      property="og:url"
+    />
+    <link
+      href="https://shreyash-sharma-byte.github.io/portfolio/notifycleaner.html"
+      rel="canonical"
+    />
+    <meta content="summary_large_image" name="twitter:card" />
+    <meta
+      content="NotifyCleaner — on-device notification filter · Shreyash Sharma"
+      name="twitter:title"
+    />
+    <meta
+      content="An Android app that clears junk notifications on the device with an 18 KB classifier over TF-IDF n-grams, guard rules for codes and payments, and no network by default."
+      name="twitter:description"
+    />
+    <meta
+      content="https://shreyash-sharma-byte.github.io/portfolio/assets/og-card.png"
+      name="twitter:image"
+    />
+    <link href="assets/style.css" rel="stylesheet" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-head">
+      <div class="container head-in">
+        <a class="brand" href="index.html">
+          <span class="brand__text">Shreyash Sharma</span>
+        </a>
+        <nav aria-label="Primary" class="nav">
+          <a aria-current="page" href="work.html">Projects</a>
+          <a href="experience.html">Experience</a>
+          <a
+            download="Shreyash-Sharma-Resume.pdf"
+            href="assets/shreyash-sharma-resume.pdf"
+            >Resume</a
+          >
+          <a
+            href="https://github.com/shreyash-sharma-byte"
+            rel="noopener"
+            target="_blank"
+            >GitHub</a
+          >
+          <a class="nav-cta" href="mailto:shreyashms2501@gmail.com">Email</a>
+        </nav>
+        <div class="head-tools">
+          <button
+            aria-label="Switch to light mode"
+            class="theme-toggle"
+            data-theme-toggle=""
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="theme-toggle__icon theme-toggle__sun"
+              focusable="false"
+              viewbox="0 0 16 16"
+            >
+              <circle
+                cx="8"
+                cy="8"
+                fill="none"
+                r="3.1"
+                stroke="currentColor"
+                stroke-width="1.4"
+              ></circle>
+              <path
+                d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3.05 3.05l1.13 1.13M11.82 11.82l1.13 1.13M12.95 3.05l-1.13 1.13M4.18 11.82l-1.13 1.13"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-width="1.3"
+              ></path>
+            </svg>
+            <svg
+              aria-hidden="true"
+              class="theme-toggle__icon theme-toggle__moon"
+              focusable="false"
+              viewbox="0 0 16 16"
+            >
+              <path
+                d="M13.2 9.6A5.6 5.6 0 0 1 6.4 2.8a5.7 5.7 0 1 0 6.8 6.8Z"
+                fill="none"
+                stroke="currentColor"
+                stroke-linejoin="round"
+                stroke-width="1.4"
+              ></path>
+            </svg>
+            <span aria-hidden="true" class="theme-toggle__label"></span>
+          </button>
+          <details class="menu">
+            <summary>Menu</summary>
+            <nav aria-label="Primary menu" class="menu-panel">
+              <a aria-current="page" href="work.html">Projects</a>
+              <a href="experience.html">Experience</a>
+              <a
+                download="Shreyash-Sharma-Resume.pdf"
+                href="assets/shreyash-sharma-resume.pdf"
+                >Resume</a
+              >
+              <a
+                href="https://github.com/shreyash-sharma-byte"
+                rel="noopener"
+                target="_blank"
+                >GitHub</a
+              >
+              <a
+                href="https://www.linkedin.com/in/shreyash-sharma-908b741a9"
+                rel="noopener"
+                target="_blank"
+                >LinkedIn</a
+              >
+              <a href="mailto:shreyashms2501@gmail.com">Email</a>
+            </nav>
+          </details>
+        </div>
+      </div>
+    </header>
+    <main class="page" id="main">
+      <div class="page-head">
+        <p class="crumbs">
+          <a href="index.html">Home</a> <span aria-hidden="true">/</span>
+          <a href="work.html">Projects</a>
+        </p>
+        <p class="eyebrow">Android · On-device classification</p>
+        <h1 class="page-title">NotifyCleaner</h1>
+        <p class="page-sub">
+          An Android app that dismisses junk notifications on the phone itself.
+          An 18 KB linear classifier over TF-IDF n-grams scores each
+          notification, guard rules keep codes and payments out of the path
+          entirely, and anything uncertain is kept. No account, no API key, and
+          no network request by default.
+        </p>
+        <div class="badge-row">
+          <span class="badge">APK released</span>
+          <span class="badge">Not on Play yet</span>
+        </div>
+      </div>
+      <p class="project-what">
+        <b>In plain terms:</b> promotions and newsletters get cleared out of the
+        shade. Codes, payments, deliveries and anything the app is unsure about
+        stay.
+      </p>
+      <section aria-label="Status and actions" class="entry">
+        <p class="entry-line">
+          Built from the command line — aapt2, javac, d8, zipalign and apksigner
+          — with no Gradle and no Android Studio. The build refuses to produce
+          an APK if the 440 plain-JDK assertions fail. Nothing is hosted: it is
+          a phone app, so the APK is the way to run it.
+        </p>
+        <div class="entry-actions">
+          <a
+            class="btn btn-primary"
+            href="https://github.com/shreyash-sharma-byte/ai-android-notification-filter/releases/latest"
+            rel="noopener"
+            target="_blank"
+            >Download the APK</a
+          >
+          <a
+            class="btn btn-ghost"
+            href="https://github.com/shreyash-sharma-byte/ai-android-notification-filter"
+            rel="noopener"
+            target="_blank"
+            >Repository</a
+          >
+        </div>
+      </section>
+      <nav aria-label="On this page" class="case-toc">
+        <a href="#decides">How it decides</a>
+        <a href="#build">Build</a>
+      </nav>
+      <section class="case-section" id="decides">
+        <h2>How it decides</h2>
+        <ul class="bullets">
+          <li>
+            <b>Not classified at all.</b> Calls, alarms, media, navigation,
+            downloads, group summaries, and anything from chat, mail, calendar
+            or a protected app never reach the classifier.
+          </li>
+          <li>
+            <b>Guard rules.</b> One-time codes, money movements, order and
+            delivery state, security events and account deadlines are kept
+            before any model is consulted.
+          </li>
+          <li>
+            <b>The classifier.</b> An 18 KB linear model over TF-IDF word
+            unigrams and bigrams scores what is left, trained on labelled
+            notifications.
+          </li>
+          <li>
+            <b>The sender.</b> A shop, food-delivery or travel app is dismissed
+            on its score alone; a social app that also carries direct messages
+            gets no such benefit.
+          </li>
+          <li>
+            <b>The evidence gate.</b> A positive score only means the text
+            shares words with promotional writing, so the text must also carry
+            the language of an offer.
+          </li>
+          <li>
+            <b>Uncertainty.</b> A score near the threshold is kept and recorded
+            as unsure. Unrecognised input and every failure keep the
+            notification too.
+          </li>
+        </ul>
+      </section>
+      <section class="case-section" id="build">
+        <h2>Build</h2>
+        <p>
+          A JDK and the Android SDK command-line tools are the whole toolchain:
+          aapt2 for resources, javac, d8 for dex, zipalign and apksigner. The
+          classifier's logic harness runs on a plain JVM, so its tests need no
+          emulator. MIT licensed.
+        </p>
+      </section>
+      <nav aria-label="Case navigation" class="case-pager">
+        <div class="case-pager__top">
+          <span>Case files</span>
+          <span class="case-pager__links">
+            <a class="case-pager__all" href="work.html">All projects</a>
+            <a class="case-pager__all" href="#main">Back to top ↑</a>
+          </span>
+        </div>
+        <div class="case-pager__grid">
+          <a
+            class="case-pager__slot case-pager__slot--prev"
+            href="michiru.html"
+            rel="prev"
+          >
+            <span class="case-pager__label">Previous case</span>
+            <span class="case-pager__title">Michiru — invoice automation</span>
+          </a>
+          <a
+            class="case-pager__slot case-pager__slot--next"
+            href="openclaimflow.html"
+            rel="next"
+          >
+            <span class="case-pager__label">Next case</span>
+            <span class="case-pager__title">AI Assisted Claim Processing System</span>
+          </a>
+        </div>
+      </nav>
+    </main>
+    <footer class="site-foot">
+      <div class="container">
+        <div class="foot-in">
+          <p>
+            © <span data-year="">2026</span> Shreyash Sharma
+          </p>
+          <a class="foot-top" href="#main"
+            >Back to top <span aria-hidden="true">↑</span></a
+          >
+        </div>
+      </div>
+    </footer>
+    <script defer="" src="assets/theme.js"></script>
+  </body>
+</html>

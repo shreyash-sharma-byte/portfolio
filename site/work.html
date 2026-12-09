@@ -20,7 +20,7 @@
     </script>
     <title>Projects · Shreyash Sharma</title>
     <meta
-      content="Six personal systems built independently: insurance claims, banking, workflow, a codebase mapper, retrieval and invoice automation. Five are live."
+      content="Personal systems built independently: insurance claims, banking, workflow, a codebase mapper, retrieval, invoice automation and an on-device notification classifier. Five are live."
       name="description"
     />
     <link href="assets/favicon.svg" rel="icon" type="image/svg+xml" />
@@ -34,7 +34,7 @@
     <meta content="website" property="og:type" />
     <meta content="Projects · Shreyash Sharma" property="og:title" />
     <meta
-      content="Six personal systems built independently. Five are live, and the source for all six is public."
+      content="Personal systems built independently. Five are live, and the source for each one is public."
       property="og:description"
     />
     <meta
@@ -52,7 +52,7 @@
     <meta content="summary_large_image" name="twitter:card" />
     <meta content="Projects · Shreyash Sharma" name="twitter:title" />
     <meta
-      content="Six personal systems built independently. Five are live, and the source for all six is public."
+      content="Personal systems built independently. Five are live, and the source for each one is public."
       name="twitter:description"
     />
     <meta
@@ -71,6 +71,11 @@
         <nav aria-label="Primary" class="nav">
           <a aria-current="page" href="work.html">Projects</a>
           <a href="experience.html">Experience</a>
+          <a
+            download="Shreyash-Sharma-Resume.pdf"
+            href="assets/shreyash-sharma-resume.pdf"
+            >Resume</a
+          >
           <a
             href="https://github.com/shreyash-sharma-byte"
             rel="noopener"
@@ -129,6 +134,11 @@
               <a aria-current="page" href="work.html">Projects</a>
               <a href="experience.html">Experience</a>
               <a
+                download="Shreyash-Sharma-Resume.pdf"
+                href="assets/shreyash-sharma-resume.pdf"
+                >Resume</a
+              >
+              <a
                 href="https://github.com/shreyash-sharma-byte"
                 rel="noopener"
                 target="_blank"
@@ -154,15 +164,19 @@
             <span>Projects</span>
           </p>
           <p class="eyebrow">Personal projects</p>
-          <h1>Six systems, built independently</h1>
-          <p class="page-lede">
-            None of these are client work. Each was built end to end on my own
-            time; five are running, and the source for all six is public.
-          </p>
+          <h1>Systems built independently</h1>
+          <div class="page-head__aside">
+            <p class="page-lede">
+              Every live demo runs on one VM I manage in Oracle Cloud.
+            </p>
+            <a class="page-head__cta" href="hosting.html"
+              >Deployment architecture <span aria-hidden="true">&#8594;</span></a
+            >
+          </div>
         </header>
       </div>
       <div class="container">
-        <h2 class="sr-only">The six projects</h2>
+        <h2 class="sr-only">All projects</h2>
         <div class="projects">
           <article class="project">
             <a
@@ -185,7 +199,7 @@
                 ><span>Decision systems · Insurance claims</span
                 ><span class="tag tag--live">Live</span>
               </p>
-              <h3><a href="openclaimflow.html">OpenClaimFlow</a></h3>
+              <h3><a href="openclaimflow.html">AI Assisted Claim Processing System</a></h3>
               <p class="project__desc">
                 An end-to-end insurance claims platform. Claimants file a loss
                 online, the claim auto-routes to the least-loaded qualified
@@ -207,7 +221,7 @@
                 22 · Java 21 · Spring Boot · PostgreSQL 16 · Keycloak
               </p>
               <div class="project__links">
-                <a href="openclaimflow.html">Read the case</a>
+                <a href="openclaimflow.html">More info</a>
                 <a
                   href="https://shreyash-openclaimflow.tailae7ebb.ts.net"
                   rel="noopener"
@@ -218,7 +232,7 @@
                   href="https://github.com/shreyash-sharma-byte/ai-assisted-claim-processing-system"
                   rel="noopener"
                   target="_blank"
-                  >Source</a
+                  >Repository</a
                 >
               </div>
             </div>
@@ -265,7 +279,7 @@
                 Angular 22
               </p>
               <div class="project__links">
-                <a href="banking.html">Read the case</a>
+                <a href="banking.html">More info</a>
                 <a
                   href="https://shreyash-banking.tailae7ebb.ts.net"
                   rel="noopener"
@@ -276,13 +290,13 @@
                   href="https://github.com/shreyash-sharma-byte/banking-microservices"
                   rel="noopener"
                   target="_blank"
-                  >Platform source</a
+                  >Platform repository</a
                 >
                 <a
                   href="https://github.com/shreyash-sharma-byte/banking-ui"
                   rel="noopener"
                   target="_blank"
-                  >Client source</a
+                  >Client repository</a
                 >
               </div>
             </div>
@@ -308,7 +322,7 @@
                 ><span>Workflow engine · Approvals</span
                 ><span class="tag tag--live">Live</span>
               </p>
-              <h3><a href="workflow.html">Enterprise Workflow</a></h3>
+              <h3><a href="workflow.html">Enterprise Workflow Management System</a></h3>
               <p class="project__desc">
                 A workflow platform where organisations define versioned
                 templates, configure stations with role-based permissions,
@@ -328,7 +342,7 @@
                 PostgreSQL 16 · Keycloak
               </p>
               <div class="project__links">
-                <a href="workflow.html">Read the case</a>
+                <a href="workflow.html">More info</a>
                 <a
                   href="https://shreyash-workflow-ms.tailae7ebb.ts.net"
                   rel="noopener"
@@ -339,19 +353,15 @@
                   href="https://github.com/shreyash-sharma-byte/workflow-management-system"
                   rel="noopener"
                   target="_blank"
-                  >Source</a
+                  >Repository</a
                 >
               </div>
             </div>
           </article>
-        </div>
-        <div class="more">
-          <h3 class="more__title">Three more</h3>
-          <article class="more-item more-item--fig">
-            <span class="more-item__n">04</span>
+          <article class="project">
             <a
               aria-hidden="true"
-              class="more-item__thumb"
+              class="project__fig"
               href="claimshield.html"
               tabindex="-1"
             >
@@ -364,34 +374,43 @@
               />
             </a>
             <div>
-              <h4><a href="claimshield.html">ClaimShield AI</a></h4>
-              <p>
+              <p class="project__meta">
+                <span class="project__n">04</span
+                ><span>Applied retrieval</span
+                ><span class="tag tag--live">Live</span>
+              </p>
+              <h3><a href="claimshield.html">ClaimShield AI</a></h3>
+              <p class="project__desc">
                 A retrieval-augmented policy service. It indexes policy clauses,
-                retrieves and re-ranks the clauses behind a question, and
-                answers only from what it retrieved — with citations and a
-                confidence score. Below a fixed floor it refuses instead of
-                guessing.
+                retrieves and re-ranks the clauses behind a question, and answers
+                only from what it retrieved — with citations and a confidence
+                score. Below a fixed floor it refuses instead of guessing.
               </p>
               <p class="project__specs">
                 93 clauses · 29 evaluation questions · 5 endpoints<br />Python ·
                 FastAPI · FAISS · sentence-transformers · Groq
               </p>
-            </div>
-            <div class="more-item__links">
-              <a href="claimshield.html">Case →</a>
-              <a
-                href="https://shreyash-claimshield.tailae7ebb.ts.net"
-                rel="noopener"
-                target="_blank"
-                >Live →</a
-              >
+              <div class="project__links">
+                <a href="claimshield.html">More info</a>
+                <a
+                  href="https://shreyash-claimshield.tailae7ebb.ts.net"
+                  rel="noopener"
+                  target="_blank"
+                  >Live demo</a
+                >
+                <a
+                  href="https://github.com/shreyash-sharma-byte/claimshield-ai"
+                  rel="noopener"
+                  target="_blank"
+                  >Repository</a
+                >
+              </div>
             </div>
           </article>
-          <article class="more-item more-item--fig">
-            <span class="more-item__n">05</span>
+          <article class="project">
             <a
               aria-hidden="true"
-              class="more-item__thumb"
+              class="project__fig"
               href="cartographer.html"
               tabindex="-1"
             >
@@ -404,38 +423,45 @@
               />
             </a>
             <div>
-              <h4>
-                <a href="cartographer.html">Living Codebase Cartographer</a>
-              </h4>
-              <p>
-                An offline codebase mapper: symbols, endpoints, call graphs,
-                data lineage, blast-radius impact analysis and request-flow
-                traces, with a file:line citation and a confidence level on
-                every fact. Python standard library only — no packages, no
-                language server, no network calls — and its thirteen operations
-                are exposed as an agent-callable skill.
+              <p class="project__meta">
+                <span class="project__n">05</span
+                ><span>Offline code analysis</span
+                ><span class="tag tag--live">Live</span>
+              </p>
+              <h3><a href="cartographer.html">Living Codebase Cartographer</a></h3>
+              <p class="project__desc">
+                An offline codebase mapper: symbols, endpoints, call graphs, data
+                lineage, blast-radius impact analysis and request-flow traces,
+                with a file:line citation and a confidence level on every fact.
+                Python standard library only — no packages, no language server,
+                no network calls — and its thirteen operations are exposed as an
+                agent-callable skill.
               </p>
               <p class="project__specs">
-                4 codebases · 606 files · 4,036 nodes · 12,333 edges · 428
-                checks passing<br />Python 3.8+ · standard library only · MIT
-                licensed
+                4 codebases · 606 files · 4,036 nodes · 12,333 edges · 428 checks
+                passing<br />Python 3.8+ · standard library only · MIT licensed
               </p>
-            </div>
-            <div class="more-item__links">
-              <a href="cartographer.html">Case →</a>
-              <a
-                href="https://shreyash-cartographer.tailae7ebb.ts.net"
-                rel="noopener"
-                target="_blank"
-                >Live →</a
-              >
+              <div class="project__links">
+                <a href="cartographer.html">More info</a>
+                <a
+                  href="https://shreyash-cartographer.tailae7ebb.ts.net"
+                  rel="noopener"
+                  target="_blank"
+                  >Live demo</a
+                >
+                <a
+                  href="https://github.com/shreyash-sharma-byte/living-codebase-cartographer"
+                  rel="noopener"
+                  target="_blank"
+                  >Repository</a
+                >
+              </div>
             </div>
           </article>
-          <article class="more-item more-item--fig">
-            <span class="more-item__n">06</span>
+          <article class="project">
             <a
               aria-hidden="true"
-              class="more-item__thumb"
+              class="project__fig"
               href="michiru.html"
               tabindex="-1"
             >
@@ -448,26 +474,86 @@
               />
             </a>
             <div>
-              <h4><a href="michiru.html">Michiru</a></h4>
-              <p>
+              <p class="project__meta">
+                <span class="project__n">06</span
+                ><span>Invoice automation</span>
+              </p>
+              <h3><a href="michiru.html">Michiru</a></h3>
+              <p class="project__desc">
                 A Spring Boot API that tracks every invoice through a state
-                machine and chases the overdue ones on a schedule, and an
-                Angular dashboard over the reminder audit trail.
+                machine and chases the overdue ones on a schedule, and an Angular
+                dashboard over the reminder audit trail.
               </p>
               <p class="project__specs">
                 10 endpoints · 17 tests · 3 entities · one reminder per invoice
                 per three days<br />Java 21 · Spring Boot 4.1.1 · Angular 22.1 ·
                 H2 · JUnit 5
               </p>
+              <div class="project__links">
+                <a href="michiru.html">More info</a>
+                <a
+                  href="https://github.com/shreyash-sharma-byte/michiru-invoice-api"
+                  rel="noopener"
+                  target="_blank"
+                  >API repository</a
+                >
+                <a
+                  href="https://github.com/shreyash-sharma-byte/michiru-dashboard"
+                  rel="noopener"
+                  target="_blank"
+                  >Dashboard repository</a
+                >
+              </div>
             </div>
-            <div class="more-item__links">
-              <a href="michiru.html">Case →</a>
-              <a
-                href="https://github.com/shreyash-sharma-byte/michiru-invoice-api"
-                rel="noopener"
-                target="_blank"
-                >API →</a
-              >
+          </article>
+          <article class="project">
+            <a
+              aria-hidden="true"
+              class="project__fig"
+              href="notifycleaner.html"
+              tabindex="-1"
+            >
+              <img
+                alt=""
+                height="900"
+                loading="lazy"
+                src="assets/shots/notifycleaner-screens-1280.png"
+                width="1280"
+              />
+            </a>
+            <div>
+              <p class="project__meta">
+                <span class="project__n">07</span
+                ><span>Android · On-device classification</span>
+              </p>
+              <h3><a href="notifycleaner.html">NotifyCleaner</a></h3>
+              <p class="project__desc">
+                An Android app that dismisses junk notifications on the device.
+                An 18 KB linear classifier over TF-IDF n-grams scores each
+                notification, after guard rules keep one-time codes, money
+                movements, order state and security events out of the path.
+                Anything uncertain is kept. No account, no API key, and no
+                network request by default.
+              </p>
+              <p class="project__specs">
+                18 KB classifier · 440 plain-JDK assertions · no Gradle<br />Java ·
+                Android SDK · TF-IDF · aapt2 · d8 · apksigner
+              </p>
+              <div class="project__links">
+                <a href="notifycleaner.html">More info</a>
+                <a
+                  href="https://github.com/shreyash-sharma-byte/ai-android-notification-filter"
+                  rel="noopener"
+                  target="_blank"
+                  >Repository</a
+                >
+                <a
+                  href="https://github.com/shreyash-sharma-byte/ai-android-notification-filter/releases/latest"
+                  rel="noopener"
+                  target="_blank"
+                  >APK</a
+                >
+              </div>
             </div>
           </article>
         </div>

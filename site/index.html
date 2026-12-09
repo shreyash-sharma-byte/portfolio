@@ -150,6 +150,11 @@
           <a href="work.html">Projects</a>
           <a href="experience.html">Experience</a>
           <a
+            download="Shreyash-Sharma-Resume.pdf"
+            href="assets/shreyash-sharma-resume.pdf"
+            >Resume</a
+          >
+          <a
             href="https://github.com/shreyash-sharma-byte"
             rel="noopener"
             target="_blank"
@@ -207,6 +212,11 @@
               <a href="work.html">Projects</a>
               <a href="experience.html">Experience</a>
               <a
+                download="Shreyash-Sharma-Resume.pdf"
+                href="assets/shreyash-sharma-resume.pdf"
+                >Resume</a
+              >
+              <a
                 href="https://github.com/shreyash-sharma-byte"
                 rel="noopener"
                 target="_blank"
@@ -244,24 +254,12 @@
                 working across business, partner engineering, QA and support
                 teams; now applying LLMs where they earn their place.
               </p>
-              <p class="hero__sub">
-                My own systems are public, and I still support the production
-                platform at work.
-              </p>
               <div class="hero__actions">
-                <a class="btn btn--primary" href="work.html">See the projects</a
-                ><a class="link" href="experience.html">Experience →</a>
+                <a class="btn btn--primary" href="work.html">Personal Projects</a
+                ><a class="link" href="experience.html">Professional Experience →</a>
               </div>
             </div>
             <dl aria-label="Profile" class="profile">
-              <div class="profile__item">
-                <dt>Role</dt>
-                <dd>
-                  Senior Application Engineer<span
-                    >Full-stack · platform and product</span
-                  >
-                </dd>
-              </div>
               <div class="profile__item">
                 <dt>Domains</dt>
                 <dd>
@@ -284,6 +282,12 @@
                   Pune, India<span
                     >IST (UTC+5:30) · open to full-time · open to relocate</span
                   >
+                </dd>
+              </div>
+              <div class="profile__item">
+                <dt>Education</dt>
+                <dd>
+                  BE, Information Technology<span>I2IT Pune · 2019 — 2023</span>
                 </dd>
               </div>
             </dl>
@@ -345,7 +349,7 @@
           <div class="skill">
             <dt>Data</dt>
             <dd>
-              PostgreSQL · Oracle 11g with PL/SQL · Redis · Flyway ·
+              PostgreSQL · Oracle with PL/SQL · Redis · Flyway ·
               partitioning · conditional writes · optimistic locking · index and
               query tuning
             </dd>
@@ -452,14 +456,11 @@
         <div class="section-head">
           <div class="section-head__main">
             <p class="eyebrow">Projects</p>
-            <h2 id="projects-title">Six systems built on my own time.</h2>
+            <h2 id="projects-title">Systems built on my own time.</h2>
             <p>
               Personal projects, built outside work. Five are running now, and
-              the source for all six is public.
+              the source for each one is public.
             </p>
-          </div>
-          <div class="section-head__side">
-            Three detailed<br />Three more below
           </div>
         </div>
         <div class="projects">
@@ -484,7 +485,7 @@
                 ><span>Decision systems · Insurance claims</span
                 ><span class="tag tag--live">Live</span>
               </p>
-              <h3><a href="openclaimflow.html">OpenClaimFlow</a></h3>
+              <h3><a href="openclaimflow.html">AI Assisted Claim Processing System</a></h3>
               <p class="project__desc">
                 A claims decision engine: assignment is row-locked, authority is
                 one server-side gate, the audit table refuses edits at the
@@ -505,7 +506,7 @@
                 22 · Java 21 · Spring Boot · PostgreSQL 16 · Keycloak
               </p>
               <div class="project__links">
-                <a href="openclaimflow.html">Read the case</a>
+                <a href="openclaimflow.html">More info</a>
                 <a
                   href="https://shreyash-openclaimflow.tailae7ebb.ts.net"
                   rel="noopener"
@@ -516,7 +517,7 @@
                   href="https://github.com/shreyash-sharma-byte/ai-assisted-claim-processing-system"
                   rel="noopener"
                   target="_blank"
-                  >Source</a
+                  >Repository</a
                 >
               </div>
             </div>
@@ -563,7 +564,7 @@
                 Angular 22
               </p>
               <div class="project__links">
-                <a href="banking.html">Read the case</a>
+                <a href="banking.html">More info</a>
                 <a
                   href="https://shreyash-banking.tailae7ebb.ts.net"
                   rel="noopener"
@@ -574,7 +575,7 @@
                   href="https://github.com/shreyash-sharma-byte/banking-microservices"
                   rel="noopener"
                   target="_blank"
-                  >Source</a
+                  >Repository</a
                 >
               </div>
             </div>
@@ -600,7 +601,7 @@
                 ><span>Workflow engine · Approvals</span
                 ><span class="tag tag--live">Live</span>
               </p>
-              <h3><a href="workflow.html">Enterprise Workflow</a></h3>
+              <h3><a href="workflow.html">Enterprise Workflow Management System</a></h3>
               <p class="project__desc">
                 Approval chains as data: versioned templates, per-station RBAC,
                 and one engine that validates five invariants before it commits
@@ -619,7 +620,7 @@
                 PostgreSQL 16 · Keycloak
               </p>
               <div class="project__links">
-                <a href="workflow.html">Read the case</a>
+                <a href="workflow.html">More info</a>
                 <a
                   href="https://shreyash-workflow-ms.tailae7ebb.ts.net"
                   rel="noopener"
@@ -630,72 +631,13 @@
                   href="https://github.com/shreyash-sharma-byte/workflow-management-system"
                   rel="noopener"
                   target="_blank"
-                  >Source</a
+                  >Repository</a
                 >
               </div>
             </div>
           </article>
         </div>
-        <div class="more">
-          <h3 class="more__title">Also built</h3>
-          <div class="more-item">
-            <span class="more-item__n">04</span>
-            <div>
-              <h4><a href="claimshield.html">ClaimShield AI</a></h4>
-              <p>
-                A retrieval service with citations and a confidence floor: it
-                answers only from retrieved clauses and refuses below the
-                threshold. The evaluation harness scores the retriever at zero
-                model calls.
-              </p>
-            </div>
-            <div class="more-item__links">
-              <a href="claimshield.html">Case →</a>
-              <a
-                href="https://shreyash-claimshield.tailae7ebb.ts.net"
-                rel="noopener"
-                target="_blank"
-                >Live →</a
-              >
-            </div>
-          </div>
-          <div class="more-item">
-            <span class="more-item__n">05</span>
-            <div>
-              <h4>
-                <a href="cartographer.html">Living Codebase Cartographer</a>
-              </h4>
-              <p>
-                A static-analysis mapper for unfamiliar codebases: call graphs,
-                data lineage and blast radius, with file:line evidence on every
-                fact. Thirteen operations exposed as agent-callable tools.
-              </p>
-            </div>
-            <div class="more-item__links">
-              <a href="cartographer.html">Case →</a>
-              <a
-                href="https://shreyash-cartographer.tailae7ebb.ts.net"
-                rel="noopener"
-                target="_blank"
-                >Live →</a
-              >
-            </div>
-          </div>
-          <div class="more-item">
-            <span class="more-item__n">06</span>
-            <div>
-              <h4><a href="michiru.html">Michiru — invoice automation</a></h4>
-              <p>
-                An invoice state machine plus a scheduler that chases overdue
-                invoices, with every reminder written to an audit trail.
-              </p>
-            </div>
-            <div class="more-item__links">
-              <a href="michiru.html">Case →</a>
-            </div>
-          </div>
-          <a class="more-all" href="work.html">All six projects →</a>
-        </div>
+        <a class="more-all" href="work.html">See all projects →</a>
       </section>
       <section
         aria-labelledby="contact-title"

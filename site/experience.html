@@ -72,6 +72,11 @@
           <a href="work.html">Projects</a>
           <a aria-current="page" href="experience.html">Experience</a>
           <a
+            download="Shreyash-Sharma-Resume.pdf"
+            href="assets/shreyash-sharma-resume.pdf"
+            >Resume</a
+          >
+          <a
             href="https://github.com/shreyash-sharma-byte"
             rel="noopener"
             target="_blank"
@@ -129,6 +134,11 @@
               <a href="work.html">Projects</a>
               <a aria-current="page" href="experience.html">Experience</a>
               <a
+                download="Shreyash-Sharma-Resume.pdf"
+                href="assets/shreyash-sharma-resume.pdf"
+                >Resume</a
+              >
+              <a
                 href="https://github.com/shreyash-sharma-byte"
                 rel="noopener"
                 target="_blank"
@@ -149,26 +159,15 @@
     <main id="main">
       <div class="container">
         <header class="page-head">
-          <p class="crumbs">
-            <a href="index.html">Home</a> <span aria-hidden="true">/</span>
-            <span>Experience</span>
-          </p>
           <p class="eyebrow">
-            Experience / Jul 2023 — present ·
-            <span data-tenure="">3 yrs 5 mos</span>
+            Jul 2023 — present · <span data-tenure="">3 yrs 5 mos</span> of
+            experience
           </p>
-          <h1>Production software across policy, partners and platform.</h1>
-          <p class="page-lede">
-            I build and support the policy platform behind an insurance business
-            — schema, services, interfaces and the releases around them.
-          </p>
+          <h1>Professional Experience</h1>
         </header>
         <nav aria-label="On this page" class="doc-toc">
           <a href="#role">The role</a>
-          <a href="#skills">Skills</a>
-
           <a href="#built">What I built</a>
-          <a href="#education">Education</a>
         </nav>
         <section class="case-section" id="role">
           <h2>The role</h2>
@@ -177,79 +176,33 @@
             <span>Insurance company · Pune, India</span>
           </div>
           <p>
-            I work with business and compliance stakeholders to turn
-            requirements into schema and interface decisions, with partner
-            engineering on integration contracts and onboarding, and with QA and
-            support through release and production. For partner teams I am the
-            engineering contact from contract to first live issuance.
+            I work across the full delivery lifecycle in agile sprints:
+            requirements with business and compliance stakeholders, schema and
+            interface decisions, the build, and QA and support through release
+            and production. I work with partner engineering on integration
+            contracts and onboarding, and for partner teams I am the engineering
+            contact from contract to first live issuance.
           </p>
         </section>
-        <section class="case-section" id="skills">
-          <h2>Skills</h2>
-          <dl class="skills">
-            <div class="skill">
-              <dt>Languages</dt>
-              <dd>Java 17 and 21 · Python · TypeScript · SQL and PL/SQL</dd>
-            </div>
-            <div class="skill">
-              <dt>Backend</dt>
-              <dd>
-                Spring Boot · Spring Cloud · Django REST · FastAPI · Maven ·
-                JUnit · Node.js BFF
-              </dd>
-            </div>
-            <div class="skill">
-              <dt>Frontend</dt>
-              <dd>
-                Angular 17–22 · React · RxJS · Reactive Forms · TypeScript ·
-                Playwright
-              </dd>
-            </div>
-            <div class="skill">
-              <dt>Data</dt>
-              <dd>
-                PostgreSQL · Oracle 11g with PL/SQL · Redis · Flyway ·
-                partitioning · conditional writes · optimistic locking · index
-                and query tuning
-              </dd>
-            </div>
-            <div class="skill">
-              <dt>Platform</dt>
-              <dd>
-                Keycloak 26 · OIDC with PKCE · JWT RS256 · Kafka · Docker · AWS
-                (VPC, Route 53, S3, IAM) · GitHub Actions ·
-                Zipkin/Prometheus/Grafana
-              </dd>
-            </div>
-            <div class="skill">
-              <dt>Applied AI</dt>
-              <dd>
-                citation-backed answers · RAG · FAISS · sentence-transformers ·
-                cross-encoder re-ranking · tool-calling interfaces · confidence
-                floors · evaluation harnesses · OpenAI-compatible APIs ·
-                streaming responses · agent-callable tooling · rules-only
-                fallback
-              </dd>
-            </div>
-          </dl>
-        </section>
-
         <section class="case-section" id="built">
           <h2>What I built</h2>
           <div class="built">
             <article class="built-item">
               <div class="built-item__body">
-                <h3>Insurance product configuration platform.</h3>
+                <h3>Insurance and banking platforms.</h3>
                 <p>
-                  Business users configure policy products themselves in the
-                  interface. A metadata-driven web front end with dynamic
-                  reactive forms and conditional rendering, a maker-checker step
-                  before anything goes live, single sign-on, and lazy loading
-                  with caching. Behind it, a small rule language over product
-                  parameters — conditionals, nesting, arithmetic — with an
-                  engine that evaluates each rule to pass, fail or refer, so
-                  business rules change without a code release. Product setup
-                  went from two weeks to three days.
+                  End-to-end application build, from requirement to
+                  production. API first: REST contracts, versioned endpoints,
+                  idempotent writes and structured errors. Java services on
+                  Spring Boot with explicit transaction boundaries and audit
+                  logging; data in PostgreSQL and Oracle, schema changes
+                  through migrations, indexes designed around the access
+                  paths. Angular front end with typed services, reactive
+                  forms, lazy-loaded routes and caching. Keycloak for OIDC
+                  single sign-on, with role claims checked on routes and
+                  endpoints. Docker images released through GitHub Actions
+                  into a private AWS VPC, Playwright checks in the pipeline,
+                  then production support.
                 </p>
               </div>
               <p class="stack">
@@ -264,17 +217,30 @@
                   plus the APIs that let third-party distributors issue against
                   them: premium calculation, policy confirmation, JWT with
                   role-based access, audit logging, and idempotent handling so a
-                  partner's retry does not issue twice. The data layer is Oracle
-                  11g: PL/SQL packages, procedures, cursors and dynamic SQL for
-                  the backend processing behind those APIs. 15+ partner and
+                  partner's retry does not issue twice. 15+ partner and
                   aggregator APIs run on that path. About 70,000 policies are
                   issued or renewed a day.
                 </p>
               </div>
               <p class="stack">
-                Java · Spring Boot · Oracle 11g · PL/SQL · REST · Keycloak ·
+                Java · Spring Boot · Oracle · PL/SQL · REST · Keycloak ·
                 Redis
               </p>
+            </article>
+            <article class="built-item">
+              <div class="built-item__body">
+                <h3>Oracle PL/SQL processing layer.</h3>
+                <p>
+                  PL/SQL processing behind the service APIs on Oracle:
+                  packages, procedures and functions, set-based SQL and bulk
+                  operations, cursors where row-by-row handling is needed,
+                  dynamic SQL for configurable queries, transaction and
+                  locking boundaries, and scheduled batch jobs for work
+                  outside a request. Schema design, partitioning and indexing
+                  are part of the same work.
+                </p>
+              </div>
+              <p class="stack">Oracle · PL/SQL · SQL · JDBC</p>
             </article>
             <article class="built-item">
               <div class="built-item__body">
@@ -284,12 +250,24 @@
                   the service boundaries and the integration contracts between
                   them, and deployed it into a private AWS VPC with no public
                   ingress. DNS and routing on Route 53, storage on S3, access
-                  scoped with IAM, and releases through the CI pipeline.
+                  scoped with IAM.
                 </p>
               </div>
               <p class="stack">
                 AWS VPC · Route 53 · S3 · IAM · Node.js BFF · Docker
               </p>
+            </article>
+            <article class="built-item">
+              <div class="built-item__body">
+                <h3>CI/CD and releases.</h3>
+                <p>
+                  GitHub Actions runs the build and the container images and
+                  deploys into the private AWS environment, with Playwright
+                  end-to-end checks in the pipeline. A release is one repeatable
+                  path rather than a set of manual steps.
+                </p>
+              </div>
+              <p class="stack">GitHub Actions · Docker · Playwright · AWS</p>
             </article>
 
             <article class="built-item">
@@ -303,7 +281,7 @@
                   times on those flows fell 35%.
                 </p>
               </div>
-              <p class="stack">Oracle 11g · PostgreSQL · SQL · JDBC</p>
+              <p class="stack">Oracle · PostgreSQL · SQL · JDBC</p>
             </article>
           </div>
           <p class="hint">
@@ -311,37 +289,6 @@
             validation and XLSX/XML payloads — cutting that manual workflow by
             about 60%.
           </p>
-        </section>
-        <section class="case-section" id="education">
-          <h2>Education and certifications</h2>
-          <div class="edu">
-            <div class="edu-item">
-              <h3>Degree</h3>
-              <p>
-                BE, Information Technology — International Institute of
-                Information Technology, Pune<span>2019 — 2023</span>
-              </p>
-            </div>
-            <div class="edu-item">
-              <h3>Certifications</h3>
-              <ul>
-                <li>RAG Systems in Practice</li>
-                <li>AWS Cloud Technical Essentials</li>
-                <li>Automation and Scripting with Python</li>
-              </ul>
-            </div>
-            <div class="edu-item">
-              <h3>Location</h3>
-              <p>Pune, India — IST (UTC+5:30)</p>
-            </div>
-            <div class="edu-item">
-              <h3>Open to</h3>
-              <p>
-                Full-time full-stack, Forward Deployed Engineer, and AI Engineer
-                roles
-              </p>
-            </div>
-          </div>
         </section>
         <section aria-labelledby="exp-contact" class="section contact">
           <div class="section-head">

@@ -1,0 +1,377 @@
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="#070c0e" name="theme-color" />
+    <script data-theme-init="">
+      (function () {
+        var d = document.documentElement;
+        d.classList.add("js");
+        var t = null;
+        try {
+          t = localStorage.getItem("theme");
+        } catch (e) {}
+        if (t === "light" || t === "dark") d.dataset.theme = t;
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.setAttribute("content", t === "light" ? "#f2f3ed" : "#070c0e");
+      })();
+    </script>
+    <title>Deployment architecture · Shreyash Sharma</title>
+    <meta content="Five live demos on one Oracle Cloud VM: a Tailscale node and nginx edge per demo, with one PostgreSQL and one Keycloak shared." name="description" />
+    <link href="assets/favicon.svg" rel="icon" type="image/svg+xml" />
+    <link
+      as="font"
+      crossorigin=""
+      href="assets/fonts/instrument-sans-400-700-normal.woff2"
+      rel="preload"
+      type="font/woff2"
+    />
+    <meta content="website" property="og:type" />
+    <meta content="Deployment architecture · Shreyash Sharma" property="og:title" />
+    <meta content="Five live demos on one Oracle Cloud VM: a Tailscale node and nginx edge per demo, with one PostgreSQL and one Keycloak shared." property="og:description" />
+    <meta
+      content="https://shreyash-sharma-byte.github.io/portfolio/assets/og-card.png"
+      property="og:image"
+    />
+    <meta content="https://shreyash-sharma-byte.github.io/portfolio/hosting.html" property="og:url" />
+    <link href="https://shreyash-sharma-byte.github.io/portfolio/hosting.html" rel="canonical" />
+    <meta content="summary_large_image" name="twitter:card" />
+    <meta content="Deployment architecture · Shreyash Sharma" name="twitter:title" />
+    <meta content="Five live demos on one Oracle Cloud VM: a Tailscale node and nginx edge per demo, with one PostgreSQL and one Keycloak shared." name="twitter:description" />
+    <meta
+      content="https://shreyash-sharma-byte.github.io/portfolio/assets/og-card.png"
+      name="twitter:image"
+    />
+    <link href="assets/style.css" rel="stylesheet" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-head">
+      <div class="container head-in">
+        <a class="brand" href="index.html">
+          <span class="brand__text">Shreyash Sharma</span>
+        </a>
+        <nav aria-label="Primary" class="nav">
+          <a aria-current="page" href="work.html">Projects</a>
+          <a href="experience.html">Experience</a>
+          <a
+            download="Shreyash-Sharma-Resume.pdf"
+            href="assets/shreyash-sharma-resume.pdf"
+            >Resume</a
+          >
+          <a
+            href="https://github.com/shreyash-sharma-byte"
+            rel="noopener"
+            target="_blank"
+            >GitHub</a
+          >
+          <a class="nav-cta" href="mailto:shreyashms2501@gmail.com">Email</a>
+        </nav>
+        <div class="head-tools">
+          <button
+            aria-label="Switch to light mode"
+            class="theme-toggle"
+            data-theme-toggle=""
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="theme-toggle__icon theme-toggle__sun"
+              focusable="false"
+              viewbox="0 0 16 16"
+            >
+              <circle
+                cx="8"
+                cy="8"
+                fill="none"
+                r="3.1"
+                stroke="currentColor"
+                stroke-width="1.4"
+              ></circle>
+              <path
+                d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3.05 3.05l1.13 1.13M11.82 11.82l1.13 1.13M12.95 3.05l-1.13 1.13M4.18 11.82l-1.13 1.13"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-width="1.3"
+              ></path>
+            </svg>
+            <svg
+              aria-hidden="true"
+              class="theme-toggle__icon theme-toggle__moon"
+              focusable="false"
+              viewbox="0 0 16 16"
+            >
+              <path
+                d="M13.2 9.6A5.6 5.6 0 0 1 6.4 2.8a5.7 5.7 0 1 0 6.8 6.8Z"
+                fill="none"
+                stroke="currentColor"
+                stroke-linejoin="round"
+                stroke-width="1.4"
+              ></path>
+            </svg>
+            <span aria-hidden="true" class="theme-toggle__label"></span>
+          </button>
+          <details class="menu">
+            <summary>Menu</summary>
+            <nav aria-label="Primary menu" class="menu-panel">
+              <a aria-current="page" href="work.html">Projects</a>
+              <a href="experience.html">Experience</a>
+              <a
+                download="Shreyash-Sharma-Resume.pdf"
+                href="assets/shreyash-sharma-resume.pdf"
+                >Resume</a
+              >
+              <a
+                href="https://github.com/shreyash-sharma-byte"
+                rel="noopener"
+                target="_blank"
+                >GitHub</a
+              >
+              <a
+                href="https://www.linkedin.com/in/shreyash-sharma-908b741a9"
+                rel="noopener"
+                target="_blank"
+                >LinkedIn</a
+              >
+              <a href="mailto:shreyashms2501@gmail.com">Email</a>
+            </nav>
+          </details>
+        </div>
+      </div>
+    </header>
+    <main class="page" id="main">
+      <div class="page-head">
+        <p class="crumbs">
+          <a href="index.html">Home</a> <span aria-hidden="true">/</span>
+          <a href="work.html">Projects</a>
+        </p>
+        <h1 class="page-title">Deployment architecture</h1>
+      </div>
+      <div class="case-section case-section--wide" id="map">
+        <figure class="arch">
+          <figcaption class="sr-only">
+            Request path for the five demos. The internet reaches five Tailscale
+            Funnel nodes over HTTPS. Each node fronts one nginx edge, which
+            serves that demo's front end and proxies its API to the demo's
+            runtime. Every runtime shares one PostgreSQL server and one Keycloak.
+          </figcaption>
+
+          <div class="arch__entry">
+            <span class="arch__name">Internet</span>
+            <span class="arch__meta">HTTPS 443 · one certificate per demo</span>
+          </div>
+
+          <div aria-hidden="true" class="arch__flow"></div>
+
+          <div class="arch__funnel">
+            <span class="arch__name">Tailscale Funnel</span>
+            <span class="arch__tag">systemd</span>
+            <span class="arch__meta"
+              >5 tailscaled nodes · one per demo · TLS ends here</span
+            >
+          </div>
+
+          <div aria-hidden="true" class="arch__flow"></div>
+
+          <div aria-hidden="true" class="arch__bus">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+
+          <p class="arch__demos-note">Each demo runs in parallel</p>
+
+          <div class="arch__demos">
+            <div class="arch__col">
+              <header class="arch__colhead">
+                <span class="arch__name">Insurance claims</span>
+                <span class="arch__n">01</span>
+              </header>
+              <p class="arch__step">
+                <span class="arch__stephead">
+                  <span class="arch__k">Edge</span>
+                  <span class="arch__tag">docker</span>
+                </span>
+                <span class="arch__v">nginx · front end, /api</span>
+              </p>
+              <p class="arch__step">
+                <span class="arch__stephead">
+                  <span class="arch__k">Runtime</span>
+                  <span class="arch__tag">systemd</span>
+                </span>
+                <span class="arch__v">Spring Boot</span>
+              </p>
+              <p class="arch__step">
+                <span class="arch__stephead">
+                  <span class="arch__k">Data</span>
+                  <span class="arch__tag">docker</span>
+                </span>
+                <span class="arch__v">postgres: claims · mailpit · minio</span>
+              </p>
+            </div>
+            <div class="arch__col">
+              <header class="arch__colhead">
+                <span class="arch__name">Workflow</span>
+                <span class="arch__n">02</span>
+              </header>
+              <p class="arch__step">
+                <span class="arch__stephead">
+                  <span class="arch__k">Edge</span>
+                  <span class="arch__tag">docker</span>
+                </span>
+                <span class="arch__v">nginx · front end, /api</span>
+              </p>
+              <p class="arch__step">
+                <span class="arch__stephead">
+                  <span class="arch__k">Runtime</span>
+                  <span class="arch__tag">docker</span>
+                </span>
+                <span class="arch__v">Django + Angular</span>
+              </p>
+              <p class="arch__step">
+                <span class="arch__stephead">
+                  <span class="arch__k">Data</span>
+                  <span class="arch__tag">docker</span>
+                </span>
+                <span class="arch__v">postgres: workflow</span>
+              </p>
+            </div>
+            <div class="arch__col">
+              <header class="arch__colhead">
+                <span class="arch__name">Banking</span>
+                <span class="arch__n">03</span>
+              </header>
+              <p class="arch__step">
+                <span class="arch__stephead">
+                  <span class="arch__k">Edge</span>
+                  <span class="arch__tag">docker</span>
+                </span>
+                <span class="arch__v">nginx · front end, /api</span>
+              </p>
+              <p class="arch__step">
+                <span class="arch__stephead">
+                  <span class="arch__k">Runtime</span>
+                  <span class="arch__tag">systemd</span>
+                </span>
+                <span class="arch__v">8 Spring Boot services, plus a partition timer</span>
+              </p>
+              <p class="arch__step">
+                <span class="arch__stephead">
+                  <span class="arch__k">Data</span>
+                  <span class="arch__tag">docker</span>
+                </span>
+                <span class="arch__v">postgres: 5 databases · kafka · zookeeper</span>
+              </p>
+            </div>
+            <div class="arch__col">
+              <header class="arch__colhead">
+                <span class="arch__name">Cartographer</span>
+                <span class="arch__n">04</span>
+              </header>
+              <p class="arch__step">
+                <span class="arch__stephead">
+                  <span class="arch__k">Edge</span>
+                  <span class="arch__tag">docker</span>
+                </span>
+                <span class="arch__v">nginx · static explorer</span>
+              </p>
+              <p class="arch__step">
+                <span class="arch__stephead">
+                  <span class="arch__k">Runtime</span>
+                </span>
+                <span class="arch__v">no backend</span>
+              </p>
+              <p class="arch__step">
+                <span class="arch__stephead">
+                  <span class="arch__k">Data</span>
+                </span>
+                <span class="arch__v">none</span>
+              </p>
+            </div>
+            <div class="arch__col">
+              <header class="arch__colhead">
+                <span class="arch__name">ClaimShield</span>
+                <span class="arch__n">05</span>
+              </header>
+              <p class="arch__step">
+                <span class="arch__stephead">
+                  <span class="arch__k">Edge</span>
+                  <span class="arch__tag">docker</span>
+                </span>
+                <span class="arch__v">nginx · console, /api</span>
+              </p>
+              <p class="arch__step">
+                <span class="arch__stephead">
+                  <span class="arch__k">Runtime</span>
+                  <span class="arch__tag">systemd</span>
+                </span>
+                <span class="arch__v">uvicorn</span>
+              </p>
+              <p class="arch__step">
+                <span class="arch__stephead">
+                  <span class="arch__k">Data</span>
+                </span>
+                <span class="arch__v">no database</span>
+              </p>
+            </div>
+          </div>
+
+          <div aria-hidden="true" class="arch__flow"></div>
+
+          <div class="arch__shared">
+            <p class="arch__shared-title">Shared by every demo</p>
+            <div class="arch__shared-grid">
+              <div class="arch__shared-box">
+                <span class="arch__k">Database</span>
+                <span class="arch__name"
+                  >postgres-unified<span class="arch__tag">docker</span></span
+                >
+                <span class="arch__meta"
+                  >postgres:16 · one database per demo, one server for all
+                  five</span
+                >
+              </div>
+              <div class="arch__shared-box">
+                <span class="arch__k">Identity</span>
+                <span class="arch__name"
+                  >keycloak<span class="arch__tag">docker</span></span
+                >
+                <span class="arch__meta"
+                  >26.3 · realms claims and workflow-realm · each realm carries
+                  its own frontendUrl</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <p class="arch__foot">
+            Host: one Oracle Cloud VM · on disk: hosting/compose · nginx ·
+            keycloak · systemd · bin · artifacts · data · logs · docs
+          </p>
+          <p class="arch__foot">
+            This site: GitHub Pages, static, not on the VM
+          </p>
+          <p class="arch__foot">
+            systemd = host process · docker = container
+          </p>
+        </figure>
+      </div>
+      <p class="entry-line">
+        <a href="work.html">Back to all projects</a>
+      </p>
+    </main>
+    <footer class="site-foot">
+      <div class="container">
+        <div class="foot-in">
+          <p>
+            © <span data-year="">2026</span> Shreyash Sharma
+          </p>
+          <a class="foot-top" href="#main"
+            >Back to top <span aria-hidden="true">↑</span></a
+          >
+        </div>
+      </div>
+    </footer>
+    <script defer="" src="assets/theme.js"></script>
+  </body>
+</html>
