@@ -93,7 +93,7 @@
     monospace;
 
   /* Desktop scale. Mobile has its own explicit scale in §18. */
-  --fs-hero: clamp(3.5rem, 8vw, 7rem);
+  --fs-hero: clamp(2.5rem, 3.5vw, 3rem);
   --fs-page: clamp(2.5rem, 4.8vw, 4.25rem);
   --fs-section: clamp(1.875rem, 3.3vw, 3rem);
   --fs-project: clamp(1.75rem, 2.7vw, 2.5rem);
@@ -3252,7 +3252,7 @@ h2.section-title::before {
 @media (max-width: 760px) {
   :root {
     --header-h: 60px;
-    --fs-hero: 3.5rem;
+    --fs-hero: 2.25rem;
     --fs-page: 2.5rem;
     --fs-section: 1.9375rem;
     --fs-project: 1.75rem;
@@ -3501,7 +3501,7 @@ h2.section-title::before {
 
 @media (max-width: 380px) {
   :root {
-    --fs-hero: 3.25rem;
+    --fs-hero: 2rem;
     --fs-page: 2.375rem;
     --fs-section: 1.75rem;
     --fs-project: 1.625rem;

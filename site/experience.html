@@ -20,7 +20,7 @@
     </script>
     <title>Experience · Shreyash Sharma</title>
     <meta
-      content="Three years of production software: backend services, API contracts, relational data layers, CI/CD pipelines and production support."
+      content="Since July 2023, production software: backend services, API contracts, relational data layers, CI/CD pipelines and production support."
       name="description"
     />
     <link href="assets/favicon.svg" rel="icon" type="image/svg+xml" />
@@ -34,7 +34,7 @@
     <meta content="profile" property="og:type" />
     <meta content="Experience · Shreyash Sharma" property="og:title" />
     <meta
-      content="Three years of production software: services, data layers, partner APIs and the delivery pipeline. What changed, and by how much."
+      content="Since July 2023, production software: services, data layers, partner APIs and the delivery pipeline. What changed, and by how much."
       property="og:description"
     />
     <meta
@@ -52,7 +52,7 @@
     <meta content="summary_large_image" name="twitter:card" />
     <meta content="Experience · Shreyash Sharma" name="twitter:title" />
     <meta
-      content="Three years of production software: services, data layers, partner APIs and the delivery pipeline. What changed, and by how much."
+      content="Since July 2023, production software: services, data layers, partner APIs and the delivery pipeline. What changed, and by how much."
       name="twitter:description"
     />
     <meta
@@ -66,9 +66,7 @@
     <header class="site-head">
       <div class="container head-in">
         <a class="brand" href="index.html">
-          <span class="brand__text"
-            >Shreyash Sharma<small>Systems engineer</small></span
-          >
+          <span class="brand__text">Shreyash Sharma</span>
         </a>
         <nav aria-label="Primary" class="nav">
           <a href="work.html">Projects</a>
@@ -155,19 +153,20 @@
             <a href="index.html">Home</a> <span aria-hidden="true">/</span>
             <span>Experience</span>
           </p>
-          <p class="eyebrow">Experience / 2023 — present</p>
-          <h1>Three years of production software</h1>
+          <p class="eyebrow">
+            Experience / Jul 2023 — present ·
+            <span data-tenure="">3 yrs 5 mos</span>
+          </p>
+          <h1>Production software across policy, partners and platform.</h1>
           <p class="page-lede">
-            Senior engineering on the policy side of an insurance platform since
-            2023. Services and APIs over Oracle and PostgreSQL, deployed as
-            containers into a private AWS VPC, with the migrations, integrations
-            and releases around them.
+            I build and support the policy platform behind an insurance business
+            — schema, services, interfaces and the releases around them.
           </p>
         </header>
         <nav aria-label="On this page" class="doc-toc">
           <a href="#role">The role</a>
           <a href="#skills">Skills</a>
-          <a href="#impact">Impact</a>
+
           <a href="#built">What I built</a>
           <a href="#education">Education</a>
         </nav>
@@ -175,18 +174,14 @@
           <h2>The role</h2>
           <div class="role-line">
             <strong>Senior Application Engineer (full-stack)</strong>
-            <span>Insurance company · Pune, India · 2023 — present</span>
+            <span>Insurance company · Pune, India</span>
           </div>
           <p>
-            I work across the platform: the product configuration system, the
-            policy core, the partner issuance APIs, and an internal LLM
-            grounding layer for product and policy questions. The work is schema
-            design, service logic, API contracts, query performance and
-            production diagnosis. I sit with business and compliance
-            stakeholders, decide the schema and the interface, build it, and
-            carry it through release and support. For partner teams I am the
-            engineering contact: the integration contract, their onboarding, and
-            the first live issuance.
+            I work with business and compliance stakeholders to turn
+            requirements into schema and interface decisions, with partner
+            engineering on integration contracts and onboarding, and with QA and
+            support through release and production. For partner teams I am the
+            engineering contact from contract to first live issuance.
           </p>
         </section>
         <section class="case-section" id="skills">
@@ -206,7 +201,8 @@
             <div class="skill">
               <dt>Frontend</dt>
               <dd>
-                Angular 17–22 · RxJS · Reactive Forms · TypeScript · Playwright
+                Angular 17–22 · React · RxJS · Reactive Forms · TypeScript ·
+                Playwright
               </dd>
             </div>
             <div class="skill">
@@ -218,81 +214,26 @@
               </dd>
             </div>
             <div class="skill">
-              <dt>Integration</dt>
+              <dt>Platform</dt>
               <dd>
-                REST · Kafka · transactional outbox · idempotent consumers ·
-                retry with backoff
-              </dd>
-            </div>
-            <div class="skill">
-              <dt>Identity</dt>
-              <dd>
-                Keycloak 26 · OIDC with PKCE · JWT RS256 · multi-realm SSO ·
-                role-based access · append-only audit enforced by a database
-                trigger
-              </dd>
-            </div>
-            <div class="skill">
-              <dt>CI/CD and cloud</dt>
-              <dd>
-                GitHub Actions · Docker and Compose · nginx · AWS (VPC, Route
-                53, S3, IAM) · Playwright in CI · hermetic end-to-end stack ·
-                release gates · self-hosted deployments
+                Keycloak 26 · OIDC with PKCE · JWT RS256 · Kafka · Docker · AWS
+                (VPC, Route 53, S3, IAM) · GitHub Actions ·
+                Zipkin/Prometheus/Grafana
               </dd>
             </div>
             <div class="skill">
               <dt>Applied AI</dt>
               <dd>
-                LLM grounding · citation-backed answers · RAG · FAISS ·
-                sentence-transformers · cross-encoder re-ranking · tool-calling
-                interfaces · confidence floors · evaluation harnesses ·
-                OpenAI-compatible APIs · streaming responses · agent-callable
-                tooling · rules-only fallback
-              </dd>
-            </div>
-            <div class="skill">
-              <dt>Delivery</dt>
-              <dd>
-                Requirements · API contracts · schema migrations · cutover
-                validation · production support
-              </dd>
-            </div>
-            <div class="skill">
-              <dt>Observability</dt>
-              <dd>
-                Zipkin tracing · Prometheus · Grafana · correlation ids ·
-                structured logs · audit trails · query profiling
+                citation-backed answers · RAG · FAISS · sentence-transformers ·
+                cross-encoder re-ranking · tool-calling interfaces · confidence
+                floors · evaluation harnesses · OpenAI-compatible APIs ·
+                streaming responses · agent-callable tooling · rules-only
+                fallback
               </dd>
             </div>
           </dl>
         </section>
-        <section class="case-section" id="impact">
-          <h2>Impact</h2>
-          <p class="hint">
-            Reported from my employment record. The six personal systems on this
-            site are the ones you can open and check yourself.
-          </p>
-          <dl class="impact">
-            <div class="impact-row">
-              <dt>Platform volume</dt>
-              <dd>about <b>70,000</b> policies issued or renewed a day</dd>
-            </div>
-            <div class="impact-row">
-              <dt>Change delivery</dt>
-              <dd>
-                projects, new functionality and major enhancements — driven by
-                business and compliance requirements
-              </dd>
-            </div>
-            <div class="impact-row">
-              <dt>Systems in scope</dt>
-              <dd>
-                <b>4</b> — product configuration, policy core, partner APIs, LLM
-                grounding
-              </dd>
-            </div>
-          </dl>
-        </section>
+
         <section class="case-section" id="built">
           <h2>What I built</h2>
           <div class="built">
@@ -326,7 +267,8 @@
                   partner's retry does not issue twice. The data layer is Oracle
                   11g: PL/SQL packages, procedures, cursors and dynamic SQL for
                   the backend processing behind those APIs. 15+ partner and
-                  aggregator APIs run on that path.
+                  aggregator APIs run on that path. About 70,000 policies are
+                  issued or renewed a day.
                 </p>
               </div>
               <p class="stack">
@@ -349,35 +291,7 @@
                 AWS VPC · Route 53 · S3 · IAM · Node.js BFF · Docker
               </p>
             </article>
-            <article class="built-item">
-              <div class="built-item__body">
-                <h3>Automated test and file-generation utility.</h3>
-                <p>
-                  A configurable harness that validates APIs and generates XLSX
-                  and XML integration payloads in bulk, replacing a process that
-                  had been done by hand. About 60% of that workflow is now
-                  automated.
-                </p>
-              </div>
-              <p class="stack">Python · REST · Oracle 11g · PL/SQL · JSON</p>
-            </article>
-            <article class="built-item">
-              <div class="built-item__body">
-                <h3>
-                  Grounding layer over an LLM for product and policy questions.
-                </h3>
-                <p>
-                  Assembles the relevant covers and clause wording into the
-                  prompt, instructs the model to answer only from that material,
-                  and returns a citation per answer. Where no API key is
-                  available, the request falls back to a rules-only path instead
-                  of failing.
-                </p>
-              </div>
-              <p class="stack">
-                LLM API · retrieval · citations · fallback path
-              </p>
-            </article>
+
             <article class="built-item">
               <div class="built-item__body">
                 <h3>Legacy data migration and query performance.</h3>
@@ -392,6 +306,11 @@
               <p class="stack">Oracle 11g · PostgreSQL · SQL · JDBC</p>
             </article>
           </div>
+          <p class="hint">
+            Also built: a Python test and file-generation harness — bulk API
+            validation and XLSX/XML payloads — cutting that manual workflow by
+            about 60%.
+          </p>
         </section>
         <section class="case-section" id="education">
           <h2>Education and certifications</h2>

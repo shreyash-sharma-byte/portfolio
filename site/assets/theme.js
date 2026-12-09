@@ -42,3 +42,19 @@
 
   sync();
 })();
+
+(function () {
+  function updateTenure() {
+    var nodes = document.querySelectorAll("[data-tenure]");
+    if (!nodes.length) return;
+    var start = new Date(2023, 6, 1);
+    var now = new Date();
+    var months = (now.getFullYear() - start.getFullYear()) * 12 + (now.getMonth() - start.getMonth());
+    if (now.getDate() < start.getDate()) months -= 1;
+    var years = Math.floor(months / 12);
+    var rest = months % 12;
+    var label = years + " yrs" + (rest ? " " + rest + " mo" : "");
+    nodes.forEach(function (node) { node.textContent = label; });
+  }
+  updateTenure();
+})();
