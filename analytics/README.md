@@ -1,0 +1,164 @@
+# Portfolio analytics
+
+Self-hosted [Umami](https://umami.is) 3.5.1 on the Oracle VM. Cookieless pageviews,
+referrers, visitor paths, custom events, funnels, journeys and heatmaps, all kept
+in the existing `postgres-unified` cluster. The site on GitHub Pages only carries
+a small tracker snippet; the dashboard and database live on the VM.
+
+## Open the dashboard
+
+**URL:** <https://shreyash-analytics.tailae7ebb.ts.net>
+
+**Username:** `shreyash.sharma`
+
+**Password:** stored on the VM at
+`/home/ubuntu/apps/analytics/env/admin-password` (mode `600`). Read it with:
+
+```bash
+ssh oracle 'cat /home/ubuntu/apps/analytics/env/admin-password'
+```
+
+Move it into your password manager and change it in the dashboard when you want
+to retire that file. Two-factor authentication can be enabled in the dashboard;
+`TWO_FACTOR_ENCRYPTION_KEY` is already set in `env/umami.env`.
+
+The one website entry is **Portfolio** (`shreyash-sharma-byte.github.io`),
+website id `14306bef-a364-4856-8a7c-bc924f23045f`.
+
+## How it is wired
+
+```
+GitHub Pages (portfolio/site)
+   │  script.js + POST /api/send
+   ▼
+Tailscale Funnel  https://shreyash-analytics.tailae7ebb.ts.net
+   │
+   ▼ 127.0.0.1:8096
+analytics-edge   (nginx: guardrails, real IP, rate limits, plain headers)
+   │
+   ▼ 127.0.0.1:3000
+umami            (ghcr.io/umami-software/umami:3.5.1)
+   │
+   ▼ postgres-unified:5432/umami  (role `umami`, database `umami`)
+```
+
+The VM directory is `/home/ubuntu/apps/analytics/`:
+
+| Path | What it is |
+|---|---|
+| `compose.yml` | Umami + the nginx edge |
+| `nginx.conf` | Loopback listener on `127.0.0.1:8096`; proxies everything to Umami |
+| `env/umami.env` | Database URL, `APP_SECRET`, 2FA key, loopback trusted proxy, private mode |
+| `env/admin-password` | Generated dashboard password, mode `600` |
+| `website.json` | Id/name/domain of the Portfolio website entry |
+
+The tailnet daemon is `tailscaled-node@analytics` and its Funnel points at
+`http://127.0.0.1:8096`. Like the other five hosts, each name has its own state
+directory, so this one can be restarted without touching the demos.
+
+## What is tracked
+
+Every page has the Umami snippet stamped in `<head>`, plus
+`site/assets/analytics.js`. The tracker collects:
+
+- **Automatic pageviews** — path, title, referrer, country, browser, OS, device,
+  screen; DNT is respected, query strings and URL hashes are excluded and the
+  website is restricted to `shreyash-sharma-byte.github.io`.
+- **`link_click`** — properties: `kind` (`live_demo`, `repo`, `internal`,
+  `resume`, `email`, `linkedin`, `github`, `anchor`, `phone`, `external`),
+  `target`, `label`, `page`, and `project` when the link is inside a project
+  card.
+- **`section_seen`** — properties: `section` (the section heading text),
+  `page`. Fires once when at least ~20% (capped at 140px) of a `<main>`
+  section has entered the viewport.
+- **`project_seen`** — properties: `project`, `page`. Fires once when a project
+  card on the home or work page has entered the viewport.
+
+`analytics.js` silently does nothing if the tracker is blocked, on a domain
+other than the one stamped into the snippet, or when DNT is enabled. Nothing
+here sets cookies or writes a visitor identifier.
+
+### Reading it
+
+- **Overview** — visitors, pageviews, visits, bounce rate, average session time.
+- **Pages** — which pages were read; use the filter to see a single project.
+- **Referrers** — where visitors came from; self-referrers are filtered by the
+  website domain setting.
+- **Events → `section_seen` → Properties** — a ranked list of sections that
+  people actually saw. Filter by URL/page to answer "how many people saw the
+  Architecture section of claims?"
+- **Events → `link_click` → Properties** — `kind` breakdown tells you live demo
+  vs repository vs resume vs email clicks; `project` tells you which project.
+- **Events → `project_seen`** — which project cards earned attention on the
+  index/work pages.
+- **Goals / Funnels** — make a Goal on `link_click` with `kind=email` or
+  `kind=live_demo`, or build a funnel from Landing → project page → live demo.
+- **Journeys** — where one visitor went after a page.
+- **Heatmaps / session replays** — available on self-hosted Umami; enable them
+  per website in the dashboard if you want the visual layer. They are off by
+  default.
+
+## Updating the site snippet
+
+The site HTML currently carries the snippet for the host above and website id
+`14306bef-a364-4856-8a7c-bc924f23045f`. The tool is idempotent:
+
+```bash
+python3 tools/set_analytics.py --check
+python3 tools/set_analytics.py https://shreyash-analytics.tailae7ebb.ts.net 14306bef-a364-4856-8a7c-bc924f23045f
+python3 tools/set_analytics.py --clear   # remove tracking from all pages
+```
+
+The tool reads the site's canonical tag to stamp `data-domains`, so run
+`tools/set_site_url.py` first if the portfolio's own domain changes. The site
+changes only become live after the normal GitHub Pages deploy on a push to
+`main`.
+
+## Operations
+
+```bash
+ssh oracle
+cd /home/ubuntu/apps/analytics
+
+docker compose ps                         # both containers should be up
+docker compose logs -f umami              # app logs
+docker compose restart                     # restart both
+curl -sS https://shreyash-analytics.tailae7ebb.ts.net/api/heartbeat
+sudo tailscale --socket=/run/tailscale-nodes/analytics.sock funnel status
+sudo tailscale --socket=/run/tailscale-nodes/analytics.sock funnel \
+  --bg --https=443 --yes http://127.0.0.1:8096   # re-publish if ever needed
+```
+
+Both containers use `restart: unless-stopped` and `tailscaled-node@analytics`
+is enabled, so a reboot brings them back without intervention.
+
+The `umami` database is in `postgres-unified`, so a `pg_dumpall` cluster dump
+already includes it. When setting up the server's backup script, include the
+`analytics` directory in the configuration tarball (alongside `infra`, the app
+directories, `ops` and `systemd`) so `env/umami.env` and `nginx.conf` travel
+with the rest.
+
+### Rebuilding from these files
+
+If the analytics directory is ever rebuilt from the repo files:
+
+```bash
+scp analytics/compose.yml analytics/nginx.conf oracle:/home/ubuntu/apps/analytics/
+ssh oracle 'cd /home/ubuntu/apps/analytics && docker compose up -d'
+```
+
+The generated `env/umami.env` must exist on the server with the database role
+password and a fresh `APP_SECRET`; `env.example` documents the keys. The
+database role and database are `umami` and `umami`. The website id belongs to
+that Umami database, so a fresh database means creating the website again and
+re-running `tools/set_analytics.py` with the new id.
+
+### Upgrading
+
+Umami is pinned (`3.5.1`) like every other image on the VM. Once a quarter:
+pull a newer tag, start it so its startup migrations run, check
+`/api/heartbeat` and the dashboard, then keep or revert the tag.
+
+```bash
+docker compose pull umami && docker compose up -d umami
+```

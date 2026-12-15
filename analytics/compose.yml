@@ -1,0 +1,35 @@
+services:
+  umami:
+    image: ghcr.io/umami-software/umami:3.5.1
+    container_name: umami
+    restart: unless-stopped
+    init: true
+    env_file:
+      - ./env/umami.env
+    networks:
+      - infra
+    ports:
+      - "127.0.0.1:3000:3000"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:3000/api/heartbeat >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 30s
+
+  edge:
+    image: nginx:1.27-alpine
+    container_name: analytics-edge
+    network_mode: host
+    restart: unless-stopped
+    depends_on:
+      umami:
+        condition: service_healthy
+    volumes:
+      - /home/ubuntu/apps/infra/nginx/snippets:/etc/nginx/snippets:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+
+networks:
+  infra:
+    external: true
+    name: infra_default

@@ -29,6 +29,7 @@ Two rules from it, repeated here because they matter most:
 | `docs/jvm-tuning.md` | JVM memory model, every flag set and why, how to measure, and the traps in reading the numbers. |
 | `docs/consolidation-plan.md` | Shared-infrastructure plan, with the honest measured results (including one that contradicted the estimate). |
 | `docs/oracle-build-guide.md` | The Oracle handbook: concepts per layer (network, processes, data, identity, memory) each anchored to this system, then 16 build steps with proofs, then operations and diagnosis. |
+| `analytics/` | Self-hosted Umami analytics: deployment files, configuration and runbook. |
 | `screenshots/` | 27 images captured from the **live deployments**, at desktop (1280px) and phone (390px) width. |
 | `site/` | The deployed site: ten hand-written pages (including a 404), one stylesheet, one tiny theme script, self-hosted fonts, no build step. |
 
