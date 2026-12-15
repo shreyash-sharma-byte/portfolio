@@ -66,13 +66,20 @@ Every page has the Umami snippet stamped in `<head>`, plus
   website is restricted to `shreyash-sharma-byte.github.io`.
 - **`link_click`** — properties: `kind` (`live_demo`, `repo`, `internal`,
   `resume`, `email`, `linkedin`, `github`, `anchor`, `phone`, `external`),
-  `target`, `label`, `page`, and `project` when the link is inside a project
-  card.
-- **`section_seen`** — properties: `section` (the section heading text),
-  `page`. Fires once when at least ~20% (capped at 140px) of a `<main>`
-  section has entered the viewport.
-- **`project_seen`** — properties: `project`, `page`. Fires once when a project
-  card on the home or work page has entered the viewport.
+  normalized `target`, `placement` (`nav`, `card`, `toc`, `content`), `label`,
+  `page`, and `project` (from the card or the current case page). Clicks on
+  internal/anchor nav links and `#main` back-to-top links are skipped, and a
+  repeated click on the same element within 1.5s is ignored. Nav actions like
+  GitHub, Resume, Email and LinkedIn still count.
+- **`section_seen`** — properties: `section` (`page: heading`, e.g.
+  `claimshield: Architecture`) and `page`. Fires once per page load after a
+  non-hero `<main>` section has stayed meaningfully visible for 1 second (at
+  least half its height or half the viewport, minimum 120px). Fast scrolling
+  past a section does not count it.
+- **`project_seen`** — properties: `project`, `page`. Fires once per page load
+  after a project card on the home or work page has stayed meaningfully visible
+  for 1 second under the same rule. Landing on `work.html` does not mark every
+  card as seen.
 
 `analytics.js` silently does nothing if the tracker is blocked, on a domain
 other than the one stamped into the snippet, or when DNT is enabled. Nothing
@@ -80,15 +87,18 @@ here sets cookies or writes a visitor identifier.
 
 ### Reading it
 
+The quick view is the **Portfolio Overview** board:
+<https://shreyash-analytics.tailae7ebb.ts.net/boards/ef31824f-b099-457f-957a-be97e5dba4bc>
+
 - **Overview** — visitors, pageviews, visits, bounce rate, average session time.
 - **Pages** — which pages were read; use the filter to see a single project.
 - **Referrers** — where visitors came from; self-referrers are filtered by the
   website domain setting.
 - **Events → `section_seen` → Properties** — a ranked list of sections that
-  people actually saw. Filter by URL/page to answer "how many people saw the
-  Architecture section of claims?"
-- **Events → `link_click` → Properties** — `kind` breakdown tells you live demo
-  vs repository vs resume vs email clicks; `project` tells you which project.
+  people actually saw, already namespaced by page. Filter by page for one case.
+- **Events → `link_click` → Properties** — `kind` tells you live demo vs
+  repository vs resume vs email clicks; `placement` separates card CTAs from
+  content/TOC clicks; `project` tells you which project.
 - **Events → `project_seen`** — which project cards earned attention on the
   index/work pages.
 - **Goals / Funnels** — make a Goal on `link_click` with `kind=email` or
