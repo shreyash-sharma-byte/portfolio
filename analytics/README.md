@@ -47,7 +47,8 @@ The VM directory is `/home/ubuntu/apps/analytics/`:
 | Path | What it is |
 |---|---|
 | `compose.yml` | Umami + the nginx edge |
-| `nginx.conf` | Loopback listener on `127.0.0.1:8096`; proxies everything to Umami |
+| `nginx.conf` | Loopback listener on `127.0.0.1:8096`; proxies everything to Umami and injects the responsive board stylesheet |
+| `override.css` | Mobile board layout: stacks panels and tightens header/metric bars under 768px |
 | `env/umami.env` | Database URL, `APP_SECRET`, 2FA key, loopback trusted proxy, private mode |
 | `env/admin-password` | Generated dashboard password, mode `600` |
 | `website.json` | Id/name/domain of the Portfolio website entry |
@@ -89,6 +90,10 @@ here sets cookies or writes a visitor identifier.
 
 The quick view is the **Portfolio Overview** board:
 <https://shreyash-analytics.tailae7ebb.ts.net/boards/ef31824f-b099-457f-957a-be97e5dba4bc>
+
+On phones the board stacks its panels vertically and uses two-column metric
+cards; `override.css` is injected into Umami's HTML by the nginx edge, so it
+survives Umami image upgrades without patching the app.
 
 - **Overview** — visitors, pageviews, visits, bounce rate, average session time.
 - **Pages** — which pages were read; use the filter to see a single project.

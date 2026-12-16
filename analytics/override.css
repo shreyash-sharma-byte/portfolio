@@ -1,0 +1,38 @@
+/* Responsive overrides for the Umami board view.
+   Umami renders board rows as horizontal flex rows with 300px minimum-width
+   columns; on a phone that becomes a sideways scroll. Stack the panels and
+   tighten the header and metric bars for narrow viewports. */
+
+@media (max-width: 767px) {
+  /* Board header: let the description wrap and keep the badge on screen. */
+  div.grid.border-b.border-edge.py-6.mb-6 {
+    grid-template-columns: 1fr !important;
+  }
+  div.grid.border-b.border-edge.py-6.mb-6 > div {
+    min-width: 0 !important;
+  }
+  div.grid.border-b.border-edge.py-6.mb-6 span.truncate {
+    max-width: 100% !important;
+    display: block;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+  }
+
+  /* Board rows: stack columns vertically at full width. */
+  div.overflow-x-auto.flex.flex-row[style*="width: 100%"] {
+    flex-direction: column !important;
+    overflow-x: visible !important;
+    gap: 16px !important;
+  }
+  div.overflow-x-auto.flex.flex-row[style*="width: 100%"] > div[style*="min-width: 300px"] {
+    min-width: 0 !important;
+    width: 100% !important;
+    flex: none !important;
+  }
+
+  /* Metric bars: use two compact columns instead of one tall stack. */
+  div[style*="repeat(auto-fit, minmax(160px, 1fr))"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}

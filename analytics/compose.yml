@@ -28,6 +28,7 @@ services:
     volumes:
       - /home/ubuntu/apps/infra/nginx/snippets:/etc/nginx/snippets:ro
       - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./override.css:/usr/share/nginx/html/analytics-override.css:ro
 
 networks:
   infra:
