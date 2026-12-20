@@ -21,6 +21,11 @@
   ) {
     return;
   }
+  try {
+    if (localStorage.getItem("umami.disabled") === "1") return;
+  } catch (e) {
+    /* private mode or a blocked store: continue with the tracker's own checks */
+  }
 
   var DWELL_MS = 1000;
   var VISIBLE_RATIO = 0.5;

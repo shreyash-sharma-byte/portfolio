@@ -86,6 +86,21 @@ Every page has the Umami snippet stamped in `<head>`, plus
 other than the one stamped into the snippet, or when DNT is enabled. Nothing
 here sets cookies or writes a visitor identifier.
 
+### Excluding your own visits
+
+Open this link once in each browser/profile you do not want counted:
+
+<https://shreyash-sharma-byte.github.io/portfolio/?analytics=off>
+
+It sets Umami's `umami.disabled` flag in that browser's local storage for the
+`shreyash-sharma-byte.github.io` origin, before the tracker script initialises.
+Visitors' tracking stops for that browser until you remove the flag or clear
+site data. To re-enable tracking in that browser:
+
+<https://shreyash-sharma-byte.github.io/portfolio/?analytics=on>
+
+This is per browser and per device; it does not affect other visitors.
+
 ### Reading it
 
 The quick view is the **Portfolio Overview** board:

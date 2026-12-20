@@ -56,6 +56,15 @@ def site_domain(site: Path) -> str:
 def block(script_url: str, website_id: str, domain: str) -> str:
     return (
         f"{START}\n"
+        "    <script>\n"
+        "      (function () {\n"
+        "        try {\n"
+        '          var mode = new URLSearchParams(location.search).get("analytics");\n'
+        '          if (mode === "off") localStorage.setItem("umami.disabled", "1");\n'
+        '          if (mode === "on") localStorage.removeItem("umami.disabled");\n'
+        "        } catch (e) {}\n"
+        "      })();\n"
+        "    </script>\n"
         "    <script\n"
         '      defer=""\n'
         f'      src="{script_url}"\n'

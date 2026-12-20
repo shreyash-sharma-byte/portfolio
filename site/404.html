@@ -34,6 +34,15 @@
     />
     <link href="assets/style.css" rel="stylesheet" />
     <!-- analytics:start -->
+    <script>
+      (function () {
+        try {
+          var mode = new URLSearchParams(location.search).get("analytics");
+          if (mode === "off") localStorage.setItem("umami.disabled", "1");
+          if (mode === "on") localStorage.removeItem("umami.disabled");
+        } catch (e) {}
+      })();
+    </script>
     <script
       defer=""
       src="https://shreyash-analytics.tailae7ebb.ts.net/script.js"
